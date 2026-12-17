@@ -1,0 +1,1817 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sándwiches Olmedo | Catering Artesanal y Sándwiches en Madrid</title>
+  <meta name="description" content="Sándwiches artesanales, packs de catering, bandejas individuales, tablas saladas y dulces en Madrid. Elaboración diaria y entrega puntual." />
+
+  <!-- Tipografías -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+    .font-serif {
+      font-family: 'Playfair Display', Georgia, serif !important;
+    }
+    .tab-active {
+      background-color: #E30613 !important;
+      color: #ffffff !important;
+      border-color: #E30613 !important;
+      box-shadow: 0 8px 20px -6px rgba(227, 6, 19, 0.4);
+    }
+    .product-card:hover .product-img-fg {
+      transform: scale(1.04);
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes pulse-soft {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+    .animate-pulse-soft {
+      animation: pulse-soft 2.5s infinite;
+    }
+
+    /* ==================== AJUSTES RESPONSIVE MULTIDISPOSITIVO ==================== */
+    html, body {
+      overflow-x: clip;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    #cart-drawer,
+    #mobile-menu {
+      height: 100dvh !important;
+    }
+
+    #product-modal > div {
+      max-height: 92dvh;
+      overflow-y: auto;
+    }
+
+    #guests-range {
+      height: 0.6rem;
+    }
+
+    @media (max-width: 639px) {
+      header > div {
+        height: 4.25rem !important;
+      }
+      header img {
+        height: 2.85rem !important;
+      }
+      div:has(> #category-tabs) {
+        top: 4.25rem !important;
+      }
+      #inicio h1 {
+        font-size: 2.05rem !important;
+        line-height: 1.12 !important;
+      }
+      #inicio .gap-8 {
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 0.5rem !important;
+        text-align: center;
+      }
+      #inicio .bottom-4.left-4.right-4 {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 0.5rem !important;
+        bottom: 0.75rem !important;
+        left: 0.75rem !important;
+        right: 0.75rem !important;
+      }
+      #inicio .bottom-4.left-4.right-4 > button {
+        width: 100% !important;
+        text-align: center !important;
+        padding-top: 0.65rem !important;
+        padding-bottom: 0.65rem !important;
+      }
+      input, textarea, select {
+        font-size: 16px !important;
+      }
+      footer {
+        padding-bottom: 5.5rem !important;
+      }
+    }
+
+    @media (max-width: 480px) {
+      #catalog-grid {
+        gap: 0.75rem !important;
+      }
+      .product-card .border-t {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 0.45rem !important;
+      }
+      .product-card .border-t > button {
+        width: 100% !important;
+        text-align: center !important;
+        padding-top: 0.55rem !important;
+        padding-bottom: 0.55rem !important;
+      }
+    }
+
+    @media (max-height: 540px) and (orientation: landscape) {
+      #product-modal > div {
+        max-width: 92vw !important;
+        display: grid !important;
+        grid-template-columns: 1fr 1.15fr;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body class="bg-[#FAF7F2] text-[#1C1917] antialiased selection:bg-[#E30613] selection:text-white flex flex-col min-h-screen">
+
+  <!-- BARRA SUPERIOR COMPACTA -->
+  <div class="bg-[#1C1917] text-white text-xs py-2 px-4 text-center">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-x-5 gap-y-1">
+      <span class="flex items-center gap-1.5">
+        <span class="w-2 h-2 rounded-full bg-[#E30613] inline-block"></span>
+        Elaboración diaria en Madrid
+      </span>
+      <span class="hidden sm:inline text-white/30">|</span>
+      <a href="tel:913449349" class="hover:text-[#E30613] transition font-semibold">
+        📞 913 44 93 49
+      </a>
+      <span class="hidden sm:inline text-white/30">|</span>
+      <a href="mailto:s.olmedo@hotmail.com" class="hover:text-[#E30613] transition font-semibold">
+        ✉️ s.olmedo@hotmail.com
+      </a>
+    </div>
+  </div>
+
+  <!-- NAVEGACIÓN PRINCIPAL (UNIFICADA Y CON AIRE) -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-stone-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-6">
+      
+      <!-- 1. IZQUIERDA: Logotipo con espacio -->
+      <a href="#inicio" onclick="showPage('inicio'); return false;" class="flex items-center shrink-0 mr-4 lg:mr-8" aria-label="Sándwiches Olmedo Inicio">
+        <img src="logo-olmedo.png" alt="Sándwiches Olmedo" class="h-14 sm:h-16 w-auto object-contain" />
+      </a>
+
+      <!-- 2. CENTRO: Navegación Escritorio -->
+      <nav class="hidden lg:flex items-center gap-8 text-sm font-semibold text-[#57534E]">
+        <a href="#catalogo" onclick="showPage('catalogo'); return false;" class="nav-link hover:text-[#E30613] transition uppercase tracking-wide" data-page="catalogo">Productos</a>
+        <a href="#embudo-catering" onclick="showPage('embudo-catering'); return false;" class="nav-link hover:text-[#E30613] transition uppercase tracking-wide" data-page="embudo-catering">Catering</a>
+        <a href="#envio" onclick="showPage('envio'); return false;" class="nav-link hover:text-[#E30613] transition uppercase tracking-wide" data-page="envio">Envío</a>
+        
+        <!-- Desplegable +INFO -->
+        <div class="relative group py-7">
+          <button type="button" class="inline-flex items-center gap-1 hover:text-[#E30613] transition uppercase tracking-wide cursor-pointer">
+            +Info
+            <svg class="w-4 h-4 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </button>
+
+          <div class="fixed left-0 right-0 top-20 bg-white border-b border-stone-200 shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-center gap-10 text-xs font-extrabold tracking-wider text-[#1C1917] uppercase">
+              <a href="#historia" onclick="showPage('historia'); return false;" class="hover:text-[#E30613] transition">Nuestra Historia</a>
+              <a href="#contacto" onclick="showPage('contacto'); return false;" class="hover:text-[#E30613] transition">Contacto</a>
+              <a href="#nuestros-clientes" onclick="showPage('nuestros-clientes'); return false;" class="hover:text-[#E30613] transition">Nuestros Clientes</a>
+              <a href="#fotos-eventos" onclick="showPage('fotos-eventos'); return false;" class="hover:text-[#E30613] transition">Fotos de Eventos</a>
+              <a href="#aviso-legal" onclick="showPage('aviso-legal'); return false;" class="hover:text-[#E30613] transition">Aviso Legal</a>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      <!-- 3. DERECHA: Acciones -->
+      <div class="flex items-center gap-3 shrink-0">
+        <a href="#embudo-catering" onclick="showPage('embudo-catering'); return false;" class="hidden sm:inline-flex items-center gap-2 text-sm font-bold text-[#E30613] bg-[#FFF1F2] hover:bg-[#E30613] hover:text-white px-4 py-2.5 rounded-full transition">
+          Calcular evento
+        </a>
+
+        <!-- Botón Carrito -->
+        <button onclick="toggleCart(true)" class="relative inline-flex items-center gap-2 bg-[#E30613] hover:bg-[#B8040E] text-white px-4 sm:px-5 py-2.5 rounded-full font-bold text-sm shadow-[0_12px_30px_-8px_rgba(227,6,19,0.35)] transition cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+          </svg>
+          <span class="hidden sm:inline">Tu Pedido</span>
+          <span id="cart-badge" class="bg-white text-[#E30613] text-xs font-extrabold w-5 h-5 rounded-full flex items-center justify-center">0</span>
+        </button>
+
+        <!-- Botón Menú Hamburguesa (Móvil / Tablet) -->
+        <button onclick="toggleMobileMenu(true)" aria-label="Abrir menú" class="lg:hidden w-10 h-10 rounded-full border border-stone-200 bg-white hover:bg-stone-100 flex items-center justify-center text-[#1C1917] transition cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MENÚ HAMBURGUESA UNIFICADO (MÓVIL / TABLET) ==================== -->
+  <div id="mobile-overlay" onclick="toggleMobileMenu(false)" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden lg:hidden"></div>
+  <aside id="mobile-menu" class="fixed top-0 left-0 h-full w-80 max-w-[85vw] bg-white z-50 shadow-2xl transform -translate-x-full transition-transform duration-300 flex flex-col lg:hidden">
+    <div class="p-5 border-b border-stone-200 flex items-center justify-between">
+      <span class="font-serif text-xl font-bold text-[#1C1917]">Menú Olmedo</span>
+      <button onclick="toggleMobileMenu(false)" aria-label="Cerrar menú" class="w-9 h-9 rounded-full bg-stone-100 hover:bg-stone-200 flex items-center justify-center font-bold text-[#1C1917] cursor-pointer">✕</button>
+    </div>
+
+    <nav class="flex-1 overflow-y-auto p-5 space-y-6">
+      <!-- Apartados principales -->
+      <div class="space-y-1.5">
+        <p class="text-[11px] font-extrabold uppercase tracking-widest text-stone-400 px-2">Principal</p>
+        <a href="#inicio" onclick="showPage('inicio'); toggleMobileMenu(false); return false;" class="block px-3 py-2.5 rounded-xl font-bold text-[#1C1917] hover:bg-[#FFF1F2] hover:text-[#E30613] transition uppercase text-sm">Inicio</a>
+        <a href="#catalogo" onclick="showPage('catalogo'); toggleMobileMenu(false); return false;" class="block px-3 py-2.5 rounded-xl font-bold text-[#1C1917] hover:bg-[#FFF1F2] hover:text-[#E30613] transition uppercase text-sm">Productos</a>
+        <a href="#embudo-catering" onclick="showPage('embudo-catering'); toggleMobileMenu(false); return false;" class="block px-3 py-2.5 rounded-xl font-bold text-[#1C1917] hover:bg-[#FFF1F2] hover:text-[#E30613] transition uppercase text-sm">Catering</a>
+        <a href="#envio" onclick="showPage('envio'); toggleMobileMenu(false); return false;" class="block px-3 py-2.5 rounded-xl font-bold text-[#1C1917] hover:bg-[#FFF1F2] hover:text-[#E30613] transition uppercase text-sm">Envío</a>
+      </div>
+
+      <!-- Secciones de la Carta -->
+      <div class="space-y-1.5 pt-4 border-t border-stone-200">
+        <p class="text-[11px] font-extrabold uppercase tracking-widest text-stone-400 px-2">Nuestra Carta</p>
+        <div id="menu-categories-list" class="space-y-1"></div>
+      </div>
+
+      <!-- Apartado +INFO -->
+      <div class="space-y-1.5 pt-4 border-t border-stone-200">
+        <p class="text-[11px] font-extrabold uppercase tracking-widest text-[#E30613] px-2">+ Info</p>
+        <a href="#historia" onclick="showPage('historia'); toggleMobileMenu(false); return false;" class="block px-3 py-2.5 rounded-xl font-semibold text-[#57534E] hover:bg-[#FFF1F2] hover:text-[#E30613] transition uppercase text-sm">Nuestra Historia</a>
+        <a href="#contacto" onclick="showPage('contacto'); toggleMobileMenu(false); return false;" class="block px-3 py-2.5 rounded-xl font-semibold text-[#57534E] hover:bg-[#FFF1F2] hover:text-[#E30613] transition uppercase text-sm">Contacto</a>
+        <a href="#nuestros-clientes" onclick="showPage('nuestros-clientes'); toggleMobileMenu(false); return false;" class="block px-3 py-2.5 rounded-xl font-semibold text-[#57534E] hover:bg-[#FFF1F2] hover:text-[#E30613] transition uppercase text-sm">Nuestros Clientes</a>
+        <a href="#fotos-eventos" onclick="showPage('fotos-eventos'); toggleMobileMenu(false); return false;" class="block px-3 py-2.5 rounded-xl font-semibold text-[#57534E] hover:bg-[#FFF1F2] hover:text-[#E30613] transition uppercase text-sm">Fotos de Eventos</a>
+        <a href="#aviso-legal" onclick="showPage('aviso-legal'); toggleMobileMenu(false); return false;" class="block px-3 py-2.5 rounded-xl font-semibold text-[#57534E] hover:bg-[#FFF1F2] hover:text-[#E30613] transition uppercase text-sm">Aviso Legal</a>
+      </div>
+    </nav>
+
+    <div class="p-5 border-t border-stone-200 bg-stone-50">
+      <a href="tel:913449349" class="block w-full text-center bg-[#1C1917] hover:bg-[#E30613] text-white font-bold py-3 rounded-xl text-sm transition">
+        📞 913 44 93 49
+      </a>
+    </div>
+  </aside>
+
+  <!-- CONTENIDO PRINCIPAL (CADA SECCIÓN ACTÚA COMO PÁGINA INDEPENDIENTE) -->
+  <main class="flex-1">
+
+    <!-- ==================== PÁGINA: INICIO (HERO) ==================== -->
+    <section id="inicio" class="relative overflow-hidden bg-white">
+      <div class="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-[#FFF1F2]/60 to-transparent pointer-events-none hidden lg:block"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20 relative">
+        <div class="grid lg:grid-cols-12 gap-10 items-center">
+          
+          <div class="lg:col-span-6 space-y-5">
+            <span class="inline-flex items-center gap-2 bg-[#FFF1F2] text-[#E30613] px-3.5 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-wider">
+              Catering & Sándwiches · Madrid
+            </span>
+
+            <h1 class="font-serif text-4xl sm:text-5xl lg:text-[54px] font-bold text-[#1C1917] leading-[1.08]">
+              Sándwiches recién hechos y <span class="text-[#E30613] italic">catering listo</span> para servir.
+            </h1>
+
+            <p class="text-base sm:text-lg text-[#57534E] max-w-lg">
+              Oficinas, reuniones y celebraciones. Elaboración diaria con opciones <strong>Sin Gluten</strong> y <strong>Veganas</strong>.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-3 pt-1">
+              <a href="#embudo-catering" onclick="showPage('embudo-catering'); return false;" class="inline-flex items-center justify-center gap-2 bg-[#E30613] hover:bg-[#B8040E] text-white font-bold px-7 py-3.5 rounded-full text-sm sm:text-base shadow-[0_12px_30px_-8px_rgba(227,6,19,0.35)] transition">
+                Configura tu Catering →
+              </a>
+              <a href="#catalogo" onclick="showPage('catalogo'); return false;" class="inline-flex items-center justify-center gap-2 bg-white hover:bg-stone-50 text-[#1C1917] border-2 border-stone-200 font-bold px-7 py-3.5 rounded-full text-sm sm:text-base transition cursor-pointer">
+                Explorar la Carta
+              </a>
+            </div>
+
+            <div class="flex items-center gap-8 pt-4 border-t border-stone-200/80 text-xs text-[#57534E]">
+              <div><strong class="text-lg text-[#E30613] block">1,45 €</strong>Desde / ud</div>
+              <div><strong class="text-lg text-[#1C1917] block">100%</strong>Hecho al día</div>
+              <div><strong class="text-lg text-[#1C1917] block">Propio</strong>Reparto Madrid</div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 relative">
+            <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white aspect-[4/3] bg-stone-100">
+              <img 
+                src="https://www.sandwichesolmedo.com/197-large_default/oferta-pack-30-sandwiches.jpg" 
+                alt="Catering Sándwiches Olmedo"
+                class="w-full h-full object-cover"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent"></div>
+              <div class="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-3">
+                <div class="bg-white/95 backdrop-blur px-4 py-2.5 rounded-2xl shadow-lg">
+                  <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#E30613]">Más vendido</span>
+                  <p class="font-bold text-[#1C1917] text-sm">Pack 30 Sándwiches</p>
+                </div>
+                <button onclick="addToCart('pack-30')" class="bg-[#E30613] hover:bg-[#B8040E] text-white font-extrabold px-4 py-3 rounded-2xl shadow-lg text-sm transition cursor-pointer shrink-0">
+                  42,00 € · + Añadir
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PÁGINA: CATÁLOGO DE PRODUCTOS ==================== -->
+    <section id="catalogo" class="hidden py-14 lg:py-20 bg-[#FAF7F2]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+          <div>
+            <span class="text-[#E30613] font-extrabold text-xs uppercase tracking-widest">Nuestra Carta</span>
+            <h2 id="section-heading" class="font-serif text-3xl sm:text-4xl font-bold text-[#1C1917] mt-1">
+              Packs Catering
+            </h2>
+          </div>
+
+          <div class="relative w-full md:w-80">
+            <input 
+              type="text" 
+              id="search-input" 
+              oninput="renderCatalog()" 
+              placeholder="Buscar en toda la carta..." 
+              class="w-full pl-10 pr-9 py-3 rounded-full border border-stone-200 bg-white focus:border-[#E30613] focus:outline-none text-sm shadow-xs transition"
+            />
+            <svg class="w-4 h-4 text-stone-400 absolute left-3.5 top-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            <button id="clear-search" onclick="clearSearch()" class="hidden absolute right-3 top-2.5 text-xs font-bold text-stone-400 hover:text-[#E30613] p-1 cursor-pointer">✕</button>
+          </div>
+        </div>
+
+        <div class="sticky top-20 z-30 bg-[#FAF7F2]/95 backdrop-blur-md py-3 -mx-4 px-4 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8 mb-6 border-b border-stone-200/70">
+          <div class="flex gap-2 overflow-x-auto no-scrollbar" id="category-tabs"></div>
+        </div>
+
+        <div id="catalog-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6"></div>
+      </div>
+    </section>
+
+    <!-- ==================== PÁGINA: CALCULADOR DE CATERING ==================== -->
+    <section id="embudo-catering" class="hidden py-14 lg:py-20 bg-white">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-xl mx-auto mb-8">
+          <span class="text-[#E30613] font-extrabold text-xs uppercase tracking-widest">Calculador Rápido</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-[#1C1917] mt-1">
+            ¿Cuánto pedir para tu evento?
+          </h2>
+          <p class="text-sm text-[#57534E] mt-2">
+            Elige ocasión e invitados y te montamos una propuesta cerrada al instante.
+          </p>
+        </div>
+
+        <div class="bg-[#FAF7F2] rounded-3xl border border-stone-200/80 p-5 sm:p-8">
+          
+          <div class="mb-6">
+            <label class="block text-xs font-extrabold uppercase tracking-wider text-[#E30613] mb-3">
+              1 · Ocasión
+            </label>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="funnel-occasion">
+              <button type="button" onclick="selectOccasion('reunion')" data-occ="reunion" class="occ-btn text-left p-3.5 rounded-2xl border-2 border-[#E30613] bg-white transition cursor-pointer">
+                <span class="text-lg block mb-0.5">💼</span>
+                <span class="font-bold text-sm text-[#1C1917] block">Reunión</span>
+              </button>
+              <button type="button" onclick="selectOccasion('celebracion')" data-occ="celebracion" class="occ-btn text-left p-3.5 rounded-2xl border-2 border-stone-200 bg-white hover:border-[#E30613]/50 transition cursor-pointer">
+                <span class="text-lg block mb-0.5">🥂</span>
+                <span class="font-bold text-sm text-[#1C1917] block">Celebración</span>
+              </button>
+              <button type="button" onclick="selectOccasion('desayuno')" data-occ="desayuno" class="occ-btn text-left p-3.5 rounded-2xl border-2 border-stone-200 bg-white hover:border-[#E30613]/50 transition cursor-pointer">
+                <span class="text-lg block mb-0.5">🥐</span>
+                <span class="font-bold text-sm text-[#1C1917] block">Desayuno</span>
+              </button>
+              <button type="button" onclick="selectOccasion('individual')" data-occ="individual" class="occ-btn text-left p-3.5 rounded-2xl border-2 border-stone-200 bg-white hover:border-[#E30613]/50 transition cursor-pointer">
+                <span class="text-lg block mb-0.5">🍱</span>
+                <span class="font-bold text-sm text-[#1C1917] block">Individuales</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-6 mb-6 pb-6 border-b border-stone-200">
+            <div>
+              <div class="flex justify-between items-center mb-2">
+                <label for="guests-range" class="text-xs font-extrabold uppercase tracking-wider text-[#E30613]">
+                  2 · Personas
+                </label>
+                <span class="bg-[#1C1917] text-white text-xs font-extrabold px-3 py-1 rounded-full">
+                  <span id="guests-count">15</span> pers.
+                </span>
+              </div>
+              <input type="range" id="guests-range" min="5" max="80" step="5" value="15" oninput="updateFunnel()" class="w-full accent-[#E30613] h-2 bg-stone-200 rounded-lg cursor-pointer" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-extrabold uppercase tracking-wider text-[#E30613] mb-2">
+                3 · Extras
+              </label>
+              <div class="flex flex-wrap gap-2">
+                <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-stone-200 bg-white cursor-pointer text-xs font-bold hover:border-[#E30613] transition">
+                  <input type="checkbox" id="opt-dulce" checked onchange="updateFunnel()" class="accent-[#E30613]" />
+                  Dulce 🍰
+                </label>
+                <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-stone-200 bg-white cursor-pointer text-xs font-bold hover:border-[#E30613] transition">
+                  <input type="checkbox" id="opt-gluten" onchange="updateFunnel()" class="accent-[#E30613]" />
+                  Sin Gluten 🌾
+                </label>
+                <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-stone-200 bg-white cursor-pointer text-xs font-bold hover:border-[#E30613] transition">
+                  <input type="checkbox" id="opt-veggie" onchange="updateFunnel()" class="accent-[#E30613]" />
+                  Veggie 🥗
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 border border-[#E30613]/15 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div class="space-y-2 flex-1">
+              <div class="flex items-center gap-2">
+                <span class="bg-[#E30613] text-white text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full">Recomendado</span>
+                <span id="funnel-per-person" class="text-xs font-bold text-[#57534E]"></span>
+              </div>
+              <h3 id="funnel-title" class="font-serif text-xl sm:text-2xl font-bold text-[#1C1917]"></h3>
+              <ul id="funnel-items-list" class="text-sm text-[#57534E] space-y-1 pt-1"></ul>
+            </div>
+
+            <div class="flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end gap-3 shrink-0 border-t lg:border-t-0 lg:border-l border-stone-200 pt-4 lg:pt-0 lg:pl-6">
+              <div class="text-left lg:text-right">
+                <span class="text-[11px] text-[#57534E] block">Total estimado (IVA incl.)</span>
+                <span id="funnel-total" class="text-3xl font-extrabold text-[#E30613]"></span>
+              </div>
+              <div class="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
+                <button onclick="addFunnelToCart()" class="bg-[#E30613] hover:bg-[#B8040E] text-white font-bold px-5 py-3 rounded-xl text-sm transition cursor-pointer">
+                  Añadir al carrito
+                </button>
+                <button onclick="sendFunnelEmail()" class="bg-[#1C1917] hover:bg-stone-800 text-white font-bold px-4 py-3 rounded-xl text-sm transition cursor-pointer">
+                  ✉️ Pedir por correo
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PÁGINA: ENVÍO ==================== -->
+         <!-- ==================== PÁGINA: ENVÍO ==================== -->
+    <section id="envio" class="hidden py-16 lg:py-24 bg-[#FAF7F2]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Cabecera -->
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-[#E30613] font-extrabold text-xs uppercase tracking-widest">Entregas en Madrid</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-[#1C1917] mt-2">
+            Amplia oferta de <span class="text-[#E30613] italic">envío propio</span>
+          </h2>
+          <p class="text-[#57534E] mt-3">
+            Sándwiches Olmedo cuenta con flota propia para que tu pedido llegue fresco y puntual a tu oficina, evento o domicilio.
+          </p>
+        </div>
+
+        <!-- Bloque Principal: Foto Furgonetas + Tarjetas de Envío -->
+        <div class="grid lg:grid-cols-12 gap-10 items-center mb-10">
+          
+          <!-- Foto Flota -->
+          <div class="lg:col-span-6 relative">
+            <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-stone-200 aspect-[4/3]">
+              <!-- Sustituye 'furgonetas-olmedo.jpg' por la URL de tu web actual o tu archivo local -->
+              <img 
+                src="https://www.sandwichesolmedo.com/img/cms/ruta-de-transporte-de-mercanci%CC%81as-en-furgoneta.jpg" 
+                alt="Flota de furgonetas de reparto de Sándwiches Olmedo"
+                class="w-full h-full object-cover"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#1C1917]/65 via-transparent to-transparent"></div>
+              <div class="absolute bottom-5 left-5 right-5 text-white">
+                <span class="inline-block bg-[#E30613] text-white text-[10px] font-extrabold uppercase tracking-widest px-3 py-1 rounded-full mb-1.5">
+                  Reparto Propio
+                </span>
+                <p class="font-serif text-lg sm:text-xl font-bold leading-snug">
+                  Entrega puntual en Madrid y Comunidad
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Opciones de Envío -->
+          <div class="lg:col-span-6 space-y-5">
+            
+            <!-- Madrid y cercanías -->
+            <div class="bg-white rounded-3xl p-6 sm:p-7 border border-stone-200/80 shadow-sm space-y-3">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl bg-[#FFF1F2] text-[#E30613] flex items-center justify-center text-xl shrink-0">
+                  🚚
+                </div>
+                <div>
+                  <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#E30613]">Entrega el mismo día</span>
+                  <h3 class="font-serif text-xl font-bold text-[#1C1917]">Envíos a Madrid y cercanías</h3>
+                </div>
+              </div>
+              <p class="text-sm text-[#57534E] leading-relaxed">
+                Podrás hacer tu pedido por la web. <strong>Siempre que hagas el pedido antes de las 11:00 h</strong>, se entregará en el mismo día, con opción de entrega por la <strong>mañana</strong> o por la <strong>tarde</strong>.
+              </p>
+              <div class="pt-1 flex flex-wrap gap-2">
+                <span class="px-3 py-1 rounded-full bg-[#FAF7F2] border border-stone-200 text-xs font-semibold text-[#1C1917]">⏰ Antes de las 11:00 h</span>
+                <span class="px-3 py-1 rounded-full bg-[#FAF7F2] border border-stone-200 text-xs font-semibold text-[#1C1917]">☀️ Mañana o tarde</span>
+              </div>
+            </div>
+
+            <!-- Comunidad de Madrid -->
+            <div class="bg-white rounded-3xl p-6 sm:p-7 border border-stone-200/80 shadow-sm space-y-3">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl bg-stone-100 text-[#1C1917] flex items-center justify-center text-xl shrink-0">
+                  🗺️
+                </div>
+                <div>
+                  <span class="text-[11px] font-extrabold uppercase tracking-wider text-stone-500">Consulta rutas</span>
+                  <h3 class="font-serif text-xl font-bold text-[#1C1917]">Envíos Comunidad de Madrid</h3>
+                </div>
+              </div>
+              <p class="text-sm text-[#57534E] leading-relaxed">
+                Para hacer tu pedido debes ponerte en contacto con nosotros para ver qué días nuestras rutas reparten en tu zona:
+              </p>
+              <div class="pt-2 flex flex-wrap gap-2.5 text-xs font-bold">
+                <a href="tel:913449349" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#1C1917] hover:bg-[#E30613] text-white transition">
+                  📞 913 44 93 49
+                </a>
+                <a href="tel:639982523" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#1C1917] hover:bg-[#E30613] text-white transition">
+                  📱 639 982 523
+                </a>
+                <a href="mailto:s.olmedo@hotmail.com" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#FFF1F2] hover:bg-[#E30613] text-[#E30613] hover:text-white transition">
+                  ✉️ s.olmedo@hotmail.com
+                </a>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Bloque de Devoluciones -->
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200/80 shadow-sm flex flex-col sm:flex-row items-start sm:items-center gap-5">
+          <div class="w-12 h-12 rounded-2xl bg-[#FFF1F2] text-[#E30613] flex items-center justify-center text-2xl shrink-0">
+            ℹ️
+          </div>
+          <div class="space-y-1">
+            <h3 class="font-serif text-xl font-bold text-[#1C1917]">Devoluciones</h3>
+            <p class="text-sm text-[#57534E] leading-relaxed">
+              Nuestros pedidos, al ser productos perecederos, no podrán ser devueltos, exceptuando algún error nuestro. En este caso, pónganse en contacto con nosotros y haremos la devolución o reposición de los productos que no estén correctamente servidos.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== PÁGINA: NUESTRA HISTORIA ==================== -->
+    <section id="historia" class="hidden py-16 lg:py-24 bg-[#FAF7F2] relative overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="grid lg:grid-cols-12 gap-12 items-center">
+          
+          <div class="lg:col-span-6 relative">
+            <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-stone-200 aspect-[4/3]">
+              <img 
+                src="https://www.sandwichesolmedo.com/img/cms/foto%20olmedo%20antigua.jpg" 
+                alt="Fachada histórica de Mantequerías Olmedo en Madrid"
+                class="w-full h-full object-cover sepia-[.15] hover:sepia-0 transition duration-500"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#1C1917]/70 via-transparent to-transparent"></div>
+              <div class="absolute bottom-5 left-5 right-5 text-white">
+                <span class="inline-block bg-[#E30613] text-white text-[10px] font-extrabold uppercase tracking-widest px-3 py-1 rounded-full mb-1.5">
+                  Tradición Familiar
+                </span>
+                <p class="font-serif text-lg sm:text-xl font-bold leading-snug">
+                  Mantequerías Olmedo · Madrid
+                </p>
+              </div>
+            </div>
+
+            <div class="hidden sm:flex items-center gap-3 absolute -bottom-5 -right-5 bg-white px-5 py-3.5 rounded-2xl shadow-[0_10px_40px_-10px_rgba(28,25,23,0.14)] border border-stone-100">
+              <div class="w-10 h-10 rounded-full bg-[#FFF1F2] text-[#E30613] flex items-center justify-center text-lg font-bold">
+                🥪
+              </div>
+              <div>
+                <p class="text-xs font-extrabold text-[#1C1917]">Obrador Artesanal</p>
+                <p class="text-[11px] text-[#57534E]">Productos de alta calidad</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 space-y-6">
+            <div>
+              <span class="text-[#E30613] font-extrabold text-xs uppercase tracking-widest">Nuestra Historia</span>
+              <h2 class="font-serif text-3xl sm:text-4xl font-bold text-[#1C1917] mt-2 leading-tight">
+                Continuando la tradición familiar de <span class="text-[#E30613] italic">Mantequerías Olmedo</span>
+              </h2>
+            </div>
+
+            <p class="text-[#57534E] text-base leading-relaxed">
+              Seguimos elaborando en nuestro obrador de Madrid los sándwiches de manera artesanal. 
+              Fabricación y distribución de <strong>sándwiches artesanos</strong>, elaborados cada día con productos de alta calidad.
+            </p>
+
+            <div class="bg-white rounded-2xl p-5 border border-stone-200/80 shadow-sm space-y-3">
+              <p class="text-xs font-extrabold uppercase tracking-wider text-[#1C1917]">
+                Ideales para todo tipo de ocasiones:
+              </p>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1.5 rounded-full bg-[#FAF7F2] border border-stone-200 text-xs font-semibold text-[#57534E]">Reuniones</span>
+                <span class="px-3 py-1.5 rounded-full bg-[#FAF7F2] border border-stone-200 text-xs font-semibold text-[#57534E]">Desayunos</span>
+                <span class="px-3 py-1.5 rounded-full bg-[#FAF7F2] border border-stone-200 text-xs font-semibold text-[#57534E]">Lunch</span>
+                <span class="px-3 py-1.5 rounded-full bg-[#FAF7F2] border border-stone-200 text-xs font-semibold text-[#57534E]">Comidas de Trabajo</span>
+                <span class="px-3 py-1.5 rounded-full bg-[#FAF7F2] border border-stone-200 text-xs font-semibold text-[#57534E]">Cursos de Formación</span>
+                <span class="px-3 py-1.5 rounded-full bg-[#FAF7F2] border border-stone-200 text-xs font-semibold text-[#57534E]">Comidas de Empresa</span>
+                <span class="px-3 py-1.5 rounded-full bg-[#FAF7F2] border border-stone-200 text-xs font-semibold text-[#57534E]">Fiestas de Navidad</span>
+                <span class="px-3 py-1.5 rounded-full bg-[#FAF7F2] border border-stone-200 text-xs font-semibold text-[#57534E]">Cócteles</span>
+                <span class="px-3 py-1.5 rounded-full bg-[#FAF7F2] border border-stone-200 text-xs font-semibold text-[#57534E]">Celebraciones Familiares</span>
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4 pt-1">
+              <div class="bg-white p-4 rounded-2xl border border-stone-200/70">
+                <p class="font-bold text-[#1C1917] text-sm">Ideal para Empresas</p>
+                <p class="text-xs text-[#57534E] mt-1">Facturación clara, desayunos de trabajo, formaciones y juntas directivas.</p>
+              </div>
+              <div class="bg-white p-4 rounded-2xl border border-stone-200/70">
+                <p class="font-bold text-[#1C1917] text-sm">Eventos Particulares</p>
+                <p class="text-xs text-[#57534E] mt-1">Cumpleaños, comuniones, reuniones en casa y celebraciones especiales.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6 mt-16">
+          <div class="bg-white p-6 rounded-3xl shadow-[0_10px_40px_-10px_rgba(28,25,23,0.08)] border border-stone-100">
+            <div class="flex text-[#D97706] text-sm mb-2">★★★★★</div>
+            <p class="text-sm text-[#1C1917] italic leading-relaxed">
+              "Pedimos el Pack de 30 Sándwiches y bandejas de croissants para una formación de empresa en Madrid. Llegó puntualísimo, el pan súper tierno y no sobró ni uno."
+            </p>
+            <p class="text-xs font-bold text-[#57534E] mt-3">— Responsable de Oficina · Madrid</p>
+          </div>
+          <div class="bg-white p-6 rounded-3xl shadow-[0_10px_40px_-10px_rgba(28,25,23,0.08)] border border-stone-100">
+            <div class="flex text-[#D97706] text-sm mb-2">★★★★★</div>
+            <p class="text-sm text-[#1C1917] italic leading-relaxed">
+              "El Pack Celebración nos salvó un cumpleaños en casa de 20 personas. Las brochetas, el ibérico y la empanada de atún estaban espectaculares. Repetiremos seguro."
+            </p>
+            <p class="text-xs font-bold text-[#57534E] mt-3">— Cliente particular · Celebración familiar</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== PÁGINA: CONTACTO ==================== -->
+    <section id="contacto" class="hidden py-14 lg:py-20 bg-[#FAF7F2]">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-[#E30613] rounded-3xl p-7 sm:p-10 text-white shadow-[0_12px_30px_-8px_rgba(227,6,19,0.35)] grid lg:grid-cols-12 gap-8 items-center">
+          
+          <div class="lg:col-span-5 space-y-3">
+            <span class="inline-block bg-white/20 text-white text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">
+              Empresas & Eventos
+            </span>
+            <h2 class="font-serif text-3xl font-bold leading-tight">
+              ¿Necesitas un presupuesto a medida?
+            </h2>
+            <p class="text-white/90 text-sm">
+              Cuéntanos fecha e invitados y te respondemos rápido por correo.
+            </p>
+            <div class="pt-3 space-y-1.5 text-sm">
+              <p class="font-semibold">📞 913 44 93 49</p>
+              <p class="font-semibold">✉️ s.olmedo@hotmail.com</p>
+              <p class="text-white/85 text-xs">📍 C/ Tomás Redondo 2, 28033 Madrid</p>
+            </div>
+          </div>
+
+          <form id="lead-form" onsubmit="submitLeadForm(event)" class="lg:col-span-7 bg-white text-[#1C1917] rounded-2xl p-5 sm:p-6 space-y-3.5 shadow-xl">
+            <div class="grid sm:grid-cols-2 gap-3.5">
+              <input type="text" id="lead-name" required placeholder="Nombre o empresa *" class="w-full px-4 py-2.5 rounded-xl border border-stone-200 focus:border-[#E30613] focus:outline-none text-sm" />
+              <input type="tel" id="lead-phone" required placeholder="Teléfono de contacto *" class="w-full px-4 py-2.5 rounded-xl border border-stone-200 focus:border-[#E30613] focus:outline-none text-sm" />
+            </div>
+            <div class="grid sm:grid-cols-2 gap-3.5">
+              <input type="date" id="lead-date" class="w-full px-4 py-2.5 rounded-xl border border-stone-200 focus:border-[#E30613] focus:outline-none text-sm" />
+              <input type="number" id="lead-guests" placeholder="Nº aproximado de personas" class="w-full px-4 py-2.5 rounded-xl border border-stone-200 focus:border-[#E30613] focus:outline-none text-sm" />
+            </div>
+            <textarea id="lead-notes" rows="2" placeholder="Detalles, alergias u horario de entrega..." class="w-full px-4 py-2.5 rounded-xl border border-stone-200 focus:border-[#E30613] focus:outline-none text-sm"></textarea>
+            <button type="submit" class="w-full bg-[#E30613] hover:bg-[#B8040E] text-white font-extrabold py-3.5 rounded-xl text-sm transition cursor-pointer">
+              ✉️ Enviar solicitud por correo →
+            </button>
+            <p id="lead-success" class="hidden text-xs text-green-700 bg-green-50 border border-green-200 p-3 rounded-xl font-semibold text-center">
+              ¡Listo! Hemos preparado el correo hacia s.olmedo@hotmail.com.
+            </p>
+          </form>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PÁGINA: NUESTROS CLIENTES ==================== -->
+    <section id="nuestros-clientes" class="hidden py-16 lg:py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-[#E30613] font-extrabold text-xs uppercase tracking-widest">Confían en nosotros</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-[#1C1917] mt-2">
+            Más de 50 empresas e instituciones ya confían en Olmedo
+          </h2>
+          <p class="text-[#57534E] mt-3">
+            Desde grandes corporaciones y hospitales hasta universidades y organismos públicos en Madrid.
+          </p>
+        </div>
+
+        <!-- Las 3 imágenes completas sin recortes -->
+        <div class="bg-[#FAF7F2] rounded-3xl p-4 sm:p-8 border border-stone-200/80 shadow-sm mb-12 space-y-6">
+          <div class="bg-white rounded-2xl p-4 sm:p-6 border border-stone-200/60">
+            <img src="https://www.sandwichesolmedo.com/img/cms/empre1.png" alt="Clientes Sándwiches Olmedo parte 1" class="block w-full h-auto max-w-full mx-auto object-contain rounded-xl mix-blend-multiply" />
+          </div>
+          <div class="bg-white rounded-2xl p-4 sm:p-6 border border-stone-200/60">
+            <img src="https://www.sandwichesolmedo.com/img/cms/empre2.png" alt="Clientes Sándwiches Olmedo parte 2" class="block w-full h-auto max-w-full mx-auto object-contain rounded-xl mix-blend-multiply" />
+          </div>
+          <div class="bg-white rounded-2xl p-4 sm:p-6 border border-stone-200/60">
+            <img src="https://www.sandwichesolmedo.com/img/cms/empre3.png" alt="Clientes Sándwiches Olmedo parte 3" class="block w-full h-auto max-w-full mx-auto object-contain rounded-xl mix-blend-multiply" />
+          </div>
+        </div>
+
+        <!-- Directorio moderno por sectores -->
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div class="bg-[#FAF7F2] rounded-2xl p-5 border border-stone-200/70">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#E30613] mb-3">Banca, Seguros y Consultoría</h3>
+            <div class="flex flex-wrap gap-2 text-xs font-semibold text-[#1C1917]">
+              <span class="bg-white px-3 py-1.5 rounded-full border border-stone-200">BBVA</span>
+              <span class="bg-white px-3 py-1.5 rounded-full border border-stone-200">Santander</span>
+              <span class="bg-white px-3 py-1.5 rounded-full border border-stone-200">Banco de España</span>
+              <span class="bg-white px-3 py-1.5 rounded-full border border-stone-200">BNP Paribas</span>
+              <span class="bg-white px-3 py-1.5 rounded-full border border-stone-200">Banco Caixa Geral</span>
+              <span class="bg-white px-3 py-1.5 rounded-full border border-stone-200">MAPFRE</span>
+              <span class="bg-white px-3 py-1.5 rounded-full border border-stone-200">AXA</span>
+              <span class="bg-white px-3 py-1.5 rounded-full border border-stone-200">Caser Seguros</span>
+              <span class="bg-white px-3 py-1.5 rounded-full border border-stone-200">Coface</span>
+              <span class="bg-white px-3 py-1.5 rounded-full border border-stone-200">AvantCard</span>
+              <span class="bg-white px-3 py-1.5 rounded-full border border-stone-200">PwC</span>
+              <span class="bg-white px-3 py-1.5 rounded-full border border-stone-200">EY (Ernst & Young)</span>
+              <span class="bg-white px-3 py-1.5 rounded-full border border-stone-200">Garrigues</span>
+              <span class="bg-white px-3 py-1.5 rounded-full border border-stone-200">Axesor</span>
+            </div>
+          </div>
+
+          <div class="bg-[#FAF7F2] rounded-2xl p-5 border border-stone-200/70">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#E30613] mb-3">Salud y Farmacéutica</h3>
+            <div class="flex flex-wrap gap-2 text-xs font-semibold text-[#1C1917]">
+              <span class="bg-white px-3 py-1.5 rounded-full border border-stone-200">Pfizer</span>
+              <span class="bg-white px-3 py-1.5 rounded-full border border-stone-200">GSK</span>
+              <span class="bg-white px-3 py-1.5 rounded-full border border-stone-200">Italfarmaco</span>
+              <span class="bg-white px-3 py-1.5 rounded-full border border-stone-200">Quirón</span>
+              <span class="bg-white px-3 py-1.5 rounded-full border border-stone-200">Sanitas</span>
+              <span class="bg-white px-3 py-1.5 rounded-full border border-stone-200">Asisa</span>
+              <span class="bg-white px-3 py-1.5 rounded-full border border-stone-200">HM Hospitales</span>
+              <span class="bg-white px-3 py-1.5 rounded-full border border-stone-200">Hospital Ramón y Cajal</span>
+              <span class="bg-white px-3 py-1.5 rounded-full border border-stone-200">MD Anderson</span>
+              <span class="bg-white px-3 py-1.5 rounded-full border border-stone-200">Clínica Santa Elena</span>
+              <span class="bg-white px-3 py-1.5 rounded-full border border-stone-200">Salud Mental España</span>
+            </div>
+          </div>
+
+          <div class="bg-[#FAF7F2] rounded-2xl p-5 border border-stone-200/70">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#E30613] mb-3">Tecnología, Telecom y Medios</h3>
+            <div class="flex flex-wrap gap-2 text-xs font-semibold text-[#1C1917]">
+              <span class="bg-white px-3 py-1.5 rounded-full border border-stone-200">Movistar</span>
+              <span class="bg-white px-3 py-1.5 rounded-full border border-stone-200">Vodafone</span>
+              <span class="bg-white px-3 py-1.5 rounded-full border border-stone-200">Siemens</span>
+              <span class="bg-white px-3 py-1.5 rounded-full border border-stone-200">Indra</span>
+              <span class="bg-white px-3 py-1.5 rounded-full border border-stone-200">Alcatel</span>
+              <span class="bg-white px-3 py-1.5 rounded-full border border-stone-200">Amadeus</span>
+              <span class="bg-white px-3 py-1.5 rounded-full border border-stone-200">RTVE</span>
+              <span class="bg-white px-3 py-1.5 rounded-full border border-stone-200">Mediaset España</span>
+              <span class="bg-white px-3 py-1.5 rounded-full border border-stone-200">Grow Comunicación</span>
+            </div>
+          </div>
+
+          <div class="bg-[#FAF7F2] rounded-2xl p-5 border border-stone-200/70">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#E30613] mb-3">Industria, Energía y Transporte</h3>
+            <div class="flex flex-wrap gap-2 text-xs font-semibold text-[#1C1917]">
+              <span class="bg-white px-3 py-1.5 rounded-full border border-stone-200">Airbus</span>
+              <span class="bg-white px-3 py-1.5 rounded-full border border-stone-200">Air Europa</span>
+              <span class="bg-white px-3 py-1.5 rounded-full border border-stone-200">BMW</span>
+              <span class="bg-white px-3 py-1.5 rounded-full border border-stone-200">Cepsa</span>
+              <span class="bg-white px-3 py-1.5 rounded-full border border-stone-200">Endesa</span>
+              <span class="bg-white px-3 py-1.5 rounded-full border border-stone-200">3M España</span>
+              <span class="bg-white px-3 py-1.5 rounded-full border border-stone-200">Electrolux</span>
+              <span class="bg-white px-3 py-1.5 rounded-full border border-stone-200">Viessmann</span>
+              <span class="bg-white px-3 py-1.5 rounded-full border border-stone-200">Vitro</span>
+              <span class="bg-white px-3 py-1.5 rounded-full border border-stone-200">Baixa</span>
+            </div>
+          </div>
+
+          <div class="bg-[#FAF7F2] rounded-2xl p-5 border border-stone-200/70">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#E30613] mb-3">Alimentación y Servicios</h3>
+            <div class="flex flex-wrap gap-2 text-xs font-semibold text-[#1C1917]">
+              <span class="bg-white px-3 py-1.5 rounded-full border border-stone-200">Carrefour</span>
+              <span class="bg-white px-3 py-1.5 rounded-full border border-stone-200">Sánchez Romero</span>
+              <span class="bg-white px-3 py-1.5 rounded-full border border-stone-200">Grupo Bimbo</span>
+              <span class="bg-white px-3 py-1.5 rounded-full border border-stone-200">Mondelēz</span>
+              <span class="bg-white px-3 py-1.5 rounded-full border border-stone-200">Sodexo</span>
+              <span class="bg-white px-3 py-1.5 rounded-full border border-stone-200">Serunion</span>
+              <span class="bg-white px-3 py-1.5 rounded-full border border-stone-200">Pelican Rouge</span>
+              <span class="bg-white px-3 py-1.5 rounded-full border border-stone-200">iberVending</span>
+              <span class="bg-white px-3 py-1.5 rounded-full border border-stone-200">M&O Catering</span>
+            </div>
+          </div>
+
+          <div class="bg-[#FAF7F2] rounded-2xl p-5 border border-stone-200/70">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#E30613] mb-3">Educación e Instituciones</h3>
+            <div class="flex flex-wrap gap-2 text-xs font-semibold text-[#1C1917]">
+              <span class="bg-white px-3 py-1.5 rounded-full border border-stone-200">Univ. Carlos III</span>
+              <span class="bg-white px-3 py-1.5 rounded-full border border-stone-200">Univ. Politécnica</span>
+              <span class="bg-white px-3 py-1.5 rounded-full border border-stone-200">Univ. Europea</span>
+              <span class="bg-white px-3 py-1.5 rounded-full border border-stone-200">Colegio Montealto</span>
+              <span class="bg-white px-3 py-1.5 rounded-full border border-stone-200">CIFF</span>
+              <span class="bg-white px-3 py-1.5 rounded-full border border-stone-200">Diverbo</span>
+              <span class="bg-white px-3 py-1.5 rounded-full border border-stone-200">ENAC</span>
+              <span class="bg-white px-3 py-1.5 rounded-full border border-stone-200">Aldeas Infantiles SOS</span>
+              <span class="bg-white px-3 py-1.5 rounded-full border border-stone-200">Min. Asuntos Exteriores</span>
+              <span class="bg-white px-3 py-1.5 rounded-full border border-stone-200">Min. Sanidad</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== PÁGINA: FOTOS DE EVENTOS ==================== -->
+       <!-- ==================== PÁGINA: FOTOS DE EVENTOS ==================== -->
+    <section id="fotos-eventos" class="hidden py-16 lg:py-24 bg-[#FAF7F2]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Cabecera -->
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-[#E30613] font-extrabold text-xs uppercase tracking-widest">Galería</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-[#1C1917] mt-2">
+            Fotos de <span class="text-[#E30613] italic">Eventos</span>
+          </h2>
+          <p class="text-[#57534E] mt-3">
+            Algunos de nuestros caterings, desayunos de empresa y celebraciones servidos en Madrid.
+          </p>
+        </div>
+
+        <!-- Cuadrícula moderna para 5 fotos (1 grande destacada + 4 alrededor, sin huecos) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+
+          <!-- FOTO 1 (Destacada - ocupa 2 columnas en escritorio) -->
+          <figure onclick="openEventModal(this)" class="group relative sm:col-span-2 lg:col-span-2 rounded-3xl overflow-hidden shadow-lg border-4 border-white bg-stone-200 aspect-[16/10] cursor-pointer">
+            <img 
+              src="https://www.sandwichesolmedo.com/img/cms/12375235_10206924471784291_8497713948365436433_o.jpg" 
+              alt="Evento Sándwiches Olmedo 1" 
+              loading="lazy"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#1C1917]/75 via-transparent to-transparent opacity-90"></div>
+            <figcaption class="absolute bottom-5 left-5 right-5 text-white flex items-end justify-between gap-3">
+              <div>
+                <span class="inline-block bg-[#E30613] text-white text-[10px] font-extrabold uppercase tracking-widest px-2.5 py-0.5 rounded-full mb-1">
+                  Destacado
+                </span>
+                <p class="font-serif text-lg sm:text-xl font-bold leading-snug">Catering de Empresa · Madrid</p>
+              </div>
+              <span class="w-9 h-9 rounded-full bg-white/20 backdrop-blur flex items-center justify-center text-sm shrink-0 group-hover:bg-[#E30613] transition">⤢</span>
+            </figcaption>
+          </figure>
+
+          <!-- FOTO 2 -->
+          <figure onclick="openEventModal(this)" class="group relative rounded-3xl overflow-hidden shadow-lg border-4 border-white bg-stone-200 aspect-[4/3] lg:aspect-auto cursor-pointer">
+            <img 
+              src="https://www.sandwichesolmedo.com/img/cms/empresas3.jpg" 
+              alt="Evento Sándwiches Olmedo 2" 
+              loading="lazy"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#1C1917]/70 via-transparent to-transparent"></div>
+            <figcaption class="absolute bottom-4 left-4 right-4 text-white flex items-end justify-between gap-2">
+              <p class="font-bold text-sm leading-snug">Bandejas de Sándwiches</p>
+              <span class="w-8 h-8 rounded-full bg-white/20 backdrop-blur flex items-center justify-center text-xs shrink-0 group-hover:bg-[#E30613] transition">⤢</span>
+            </figcaption>
+          </figure>
+
+          <!-- FOTO 3 -->
+          <figure onclick="openEventModal(this)" class="group relative rounded-3xl overflow-hidden shadow-lg border-4 border-white bg-stone-200 aspect-[4/3] cursor-pointer">
+            <img 
+              src="https://www.sandwichesolmedo.com/img/cms/IMG-20121026-00384.jpg" 
+              alt="Evento Sándwiches Olmedo 3" 
+              loading="lazy"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#1C1917]/70 via-transparent to-transparent"></div>
+            <figcaption class="absolute bottom-4 left-4 right-4 text-white flex items-end justify-between gap-2">
+              <p class="font-bold text-sm leading-snug">Coffee Break y Desayunos</p>
+              <span class="w-8 h-8 rounded-full bg-white/20 backdrop-blur flex items-center justify-center text-xs shrink-0 group-hover:bg-[#E30613] transition">⤢</span>
+            </figcaption>
+          </figure>
+
+          <!-- FOTO 4 -->
+          <figure onclick="openEventModal(this)" class="group relative rounded-3xl overflow-hidden shadow-lg border-4 border-white bg-stone-200 aspect-[4/3] cursor-pointer">
+            <img 
+              src="https://www.sandwichesolmedo.com/img/cms/IMG_1280.jpg" 
+              alt="Evento Sándwiches Olmedo 4" 
+              loading="lazy"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#1C1917]/70 via-transparent to-transparent"></div>
+            <figcaption class="absolute bottom-4 left-4 right-4 text-white flex items-end justify-between gap-2">
+              <p class="font-bold text-sm leading-snug">Tablas Saladas y Cóctel</p>
+              <span class="w-8 h-8 rounded-full bg-white/20 backdrop-blur flex items-center justify-center text-xs shrink-0 group-hover:bg-[#E30613] transition">⤢</span>
+            </figcaption>
+          </figure>
+
+          <!-- FOTO 5 -->
+          <figure onclick="openEventModal(this)" class="group relative rounded-3xl overflow-hidden shadow-lg border-4 border-white bg-stone-200 aspect-[4/3] cursor-pointer">
+            <img 
+              src="https://www.sandwichesolmedo.com/img/cms/22528707_10212536731047265_1310790833500001359_o.jpg" 
+              alt="Evento Sándwiches Olmedo 5" 
+              loading="lazy"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#1C1917]/70 via-transparent to-transparent"></div>
+            <figcaption class="absolute bottom-4 left-4 right-4 text-white flex items-end justify-between gap-2">
+              <p class="font-bold text-sm leading-snug">Celebración y Mesa Dulce</p>
+              <span class="w-8 h-8 rounded-full bg-white/20 backdrop-blur flex items-center justify-center text-xs shrink-0 group-hover:bg-[#E30613] transition">⤢</span>
+            </figcaption>
+          </figure>
+
+        </div>
+
+        <!-- Llamada a la acción final -->
+        <div class="mt-12 text-center bg-white rounded-3xl p-7 border border-stone-200/80 shadow-sm max-w-2xl mx-auto">
+          <h3 class="font-serif text-2xl font-bold text-[#1C1917]">¿Organizas un evento próximamente?</h3>
+          <p class="text-sm text-[#57534E] mt-1.5">Cuéntanos cuántos sois y te preparamos una propuesta lista para servir.</p>
+          <div class="flex flex-wrap justify-center gap-3 mt-5">
+            <a href="#embudo-catering" onclick="showPage('embudo-catering'); return false;" class="bg-[#E30613] hover:bg-[#B8040E] text-white font-bold px-6 py-3 rounded-full text-sm transition">
+              Configurar mi Catering →
+            </a>
+            <a href="#contacto" onclick="showPage('contacto'); return false;" class="bg-stone-100 hover:bg-stone-200 text-[#1C1917] font-bold px-6 py-3 rounded-full text-sm transition">
+              Pedir presupuesto
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- VISOR DE FOTOS EN GRANDE (LIGHTBOX) -->
+    <div id="event-lightbox" onclick="if(event.target === this) closeEventModal()" class="fixed inset-0 bg-black/85 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+      <button onclick="closeEventModal()" aria-label="Cerrar foto" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-[#1C1917] font-bold flex items-center justify-center shadow-lg cursor-pointer">✕</button>
+      <img id="event-lightbox-img" src="" alt="" class="max-w-full max-h-[85vh] rounded-2xl shadow-2xl object-contain" />
+    </div>
+
+    <!-- ==================== PÁGINA: AVISO LEGAL ==================== -->
+         <!-- ==================== PÁGINA: AVISO LEGAL ==================== -->
+    <section id="aviso-legal" class="hidden py-14 lg:py-20 bg-[#FAF7F2]">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Cabecera -->
+        <div class="text-center mb-10">
+          <span class="text-[#E30613] font-extrabold text-xs uppercase tracking-widest">Información Legal</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-[#1C1917] mt-2">
+            AVISO LEGAL
+          </h2>
+        </div>
+
+        <!-- Contenedor de lectura -->
+        <div class="bg-white rounded-3xl p-6 sm:p-10 border border-stone-200/80 shadow-[0_10px_40px_-10px_rgba(28,25,23,0.06)] space-y-6 text-sm text-[#57534E] leading-relaxed">
+
+          <div class="bg-[#FAF7F2] rounded-2xl p-5 border border-stone-200/70 space-y-2 text-[#1C1917]">
+            <p>La prestación del servicio se rige por la legislación española, siendo competentes los Tribunales de Madrid, a los que el Usuario se somete expresamente.</p>
+            <p class="text-xs text-[#57534E]">INFORMACION SOBRE www.sandwichesolemedo.com , a los efectos previstos en la Ley 34/2002 de Servicios de la Sociedad de la Información y de Comercio Electrónico.</p>
+          </div>
+
+          <div class="space-y-2 pt-4 border-t border-stone-100">
+            <h3 class="font-serif text-xl font-bold text-[#1C1917]">1.- Datos identificativos</h3>
+            <p>www.sandwichesolemedo.com, es una página web titularidad de Sándwiches Olmedo S.L., siendo ésta sociedad la encargada del desarrollo del contenido, el diseño, el marketing y las promociones publicitarias de la misma.</p>
+            <p>Sandwiches Olmedo SL., tiene su domicilio social en Calle Tomás Redondo, nº 2, MADRID 28033 y C.I.F. nº B81823254</p>
+          </div>
+
+          <div class="space-y-2 pt-4 border-t border-stone-100">
+            <h3 class="font-serif text-xl font-bold text-[#1C1917]">2.- Objeto.</h3>
+            <p>A través del website, SÁNDWICHES OLMEDO, S.L., facilita a los Usuarios el acceso y la utilización de diversos servicios y contenidos (en adelante, los "Servicios") puestos a disposición por SÁNDWICHES OLMEDO, S.L., o por terceros. La finalidad de su creación es la venta de articulos de alimentación perecederos.</p>
+          </div>
+
+          <div class="space-y-4 pt-4 border-t border-stone-100">
+            <h3 class="font-serif text-xl font-bold text-[#1C1917]">3.- Condiciones de acceso y utilización de este sitio web</h3>
+            <p>El acceso a esta página Web es responsabilidad exclusiva de los usuarios, y supone aceptar y conocer las advertencias legales, condiciones y términos de uso contenidos en ella. SÁNDWICHES OLMEDO, S.L., se reserva el derecho de realizar, en cualquier momento, cuantos cambios y modificaciones estime convenientes y crea necesarias para la página Web sin necesidad de previo aviso.</p>
+
+            <div class="space-y-3 pl-4 border-l-2 border-[#E30613]/30">
+              <div>
+                <h4 class="font-bold text-[#1C1917] mb-1">3.1. Carácter gratuito del acceso y utilización del Sitio.</h4>
+                <p>La prestación de los Servicios, por parte de SÁNDWICHES OLMEDO, S.L., tiene carácter gratuito para los Usuarios. No obstante lo anterior, algunos de los Servicios suministrados por SÁNDWICHES OLMEDO, S.L., o por terceros a través del Sitio están sujetos al pago de un precio en la forma que se determine en las correspondientes Condiciones Particulares.</p>
+              </div>
+
+              <div>
+                <h4 class="font-bold text-[#1C1917] mb-1">3.2. Registro de Usuario</h4>
+                <p>Con carácter general la prestación de los Servicios no exige la previa suscripción o registro de los Usuarios. No obstante, SÁNDWICHES OLMEDO, S.L., condiciona la utilización de algunos de los Servicios a la previa cumplimentación del correspondiente registro de Usuario. Asimismo, SÁNDWICHES OLMEDO, S.L., pone a disposición de los Usuarios algunos Servicios cuya utilización requiere la cumplimentación de registros adicionales. El citado registro se efectuará en la forma expresamente indicada en el propio servicio o en las Condiciones Particulares que lo regulen.</p>
+              </div>
+
+              <div>
+                <h4 class="font-bold text-[#1C1917] mb-1">3.3. Veracidad de la información</h4>
+                <p>Toda la información que facilite el Usuario a través de los Servicios deberá ser veraz. A estos efectos, el Usuario garantiza la autenticidad de todos aquellos datos que comunique como consecuencia de la cumplimentación de los formularios necesarios para la suscripción de los Servicios. De igual forma, será responsabilidad del Usuario mantener toda la información facilitada a SÁNDWICHES OLMEDO, S.L., . permanentemente actualizada de forma que responda, en cada momento, a la situación real del Usuario. En todo caso el Usuario será el único responsable de las manifestaciones falsas o inexactas que realice y de los perjuicios que cause a SÁNDWICHES OLMEDO, S.L., o a terceros por la información que facilite.</p>
+              </div>
+
+              <div>
+                <h4 class="font-bold text-[#1C1917] mb-1">3.4. Menores de edad</h4>
+                <p>Para hacer uso de los Servicios los menores de edad deben obtener previamente permiso de sus padres, tutores o representantes legales, quienes serán considerados responsables de todos los actos realizados por los menores a su cargo.</p>
+                <p class="mt-1">La plena responsabilidad en la determinación de los concretos contenidos y Servicios a los que acceden los menores de edad corresponde a los mayores a cuyo cargo se encuentran.</p>
+              </div>
+
+              <div>
+                <h4 class="font-bold text-[#1C1917] mb-1">3.5. Obligación de hacer un uso correcto del Sitio y de los Servicios</h4>
+                <p>El Usuario se compromete a utilizar el Sitio y los Servicios de conformidad con la ley, el presente Aviso Legal, las Condiciones Particulares de ciertos Servicios y demás avisos, reglamentos de uso e instrucciones puestos en su conocimiento, así como con la moral y las buenas costumbres generalmente aceptadas y el orden público.</p>
+                <p class="mt-1">A tal efecto, el Usuario se abstendrá de utilizar cualquiera de los Servicios con fines o efectos ilícitos, prohibidos en el presente Aviso Legal, lesivos de los derechos e intereses de terceros, o que de cualquier forma puedan dañar, inutilizar, sobrecargar, deteriorar o impedir la normal utilización de los Servicios, los equipos informáticos o los documentos, archivos y toda clase de contenidos almacenados en cualquier equipo informático (hacking) de SÁNDWICHES OLMEDO, S.L., de otros Usuarios o de cualquier usuario de Internet (hardware y software).</p>
+              </div>
+
+              <div>
+                <h4 class="font-bold text-[#1C1917] mb-1">3.6. Obligación de hacer un uso correcto de los Contenidos</h4>
+                <p>De conformidad con lo dispuesto en la cláusula 3.5, el Usuario se compromete a utilizar los contenidos puestos a disposición de los Usuarios en el Sitio, entendiendo por estos, sin que esta enumeración tenga carácter limitativo, los textos, fotografías, gráficos, imágenes, iconos, tecnología, software, links y demás contenidos audiovisuales o sonoros, así como su diseño gráfico y códigos fuente (en adelante, los "Contenidos"), de conformidad con la ley, el presente Aviso Legal, las Condiciones Particulares de ciertos Servicios y demás avisos, reglamentos de uso e instrucciones puestos en su conocimiento, así como con la moral y las buenas costumbres generalmente aceptadas y el orden público, y, en particular, se compromete a abstenerse de:</p>
+                <p class="mt-1.5">(a) Reproducir, copiar, distribuir, poner a disposición o de cualquier otra forma comunicar públicamente, transformar o modificar los Contenidos, a menos que se cuente con la autorización del titular de los correspondientes derechos o ello resulte legalmente permitido;</p>
+                <p class="mt-1.5">(b) Suprimir, manipular o de cualquier forma alterar el "copyright" y demás datos identificativos de la reserva de derechos de SÁNDWICHES OLMEDO, S.L., o de sus titulares, de las huellas digitales o de cualesquiera otros medios técnicos establecidos para su reconocimiento.</p>
+                <p class="mt-1.5">El Usuario deberá abstenerse de obtener e incluso de intentar obtener los contenidos empleando para ello medios o procedimientos distintos de los que, según los casos, se hayan puesto a su disposición a este efecto o se hayan indicado a este efecto en las páginas web donde se encuentren los Contenidos o, en general, de los que se empleen habitualmente en Internet a este efecto siempre que no entrañen un riesgo de daño o inutilización del Sitio, de los Servicios y/o de los Contenidos.</p>
+              </div>
+
+              <div>
+                <h4 class="font-bold text-[#1C1917] mb-1">3.7. Introducción de hiperenlaces que permitan el acceso a las páginas web del Sitio y a los Servicios</h4>
+                <p>Los Usuarios y, en general, aquellas personas que se propongan establecer un hiperenlace entre su página web y el Sitio (en adelante, el "Hiperenlace") deberán cumplir las condiciones siguientes:</p>
+                <p class="mt-1.5">(a) El Hiperenlace únicamente permitirá el acceso a la home-page o página de inicio del Sitio, pero no podrá reproducirlas de ninguna forma;</p>
+                <p class="mt-1.5">(b) No se creará un frame sobre las páginas web del Sitio;</p>
+                <p class="mt-1.5">(c) No se realizarán manifestaciones o indicaciones falsas, inexactas o incorrectas sobre SÁNDWICHES OLMEDO, S.L., sus directivos, sus empleados, las páginas web del Sitio y los Servicios suministrados;</p>
+                <p class="mt-1.5">(d) No se declarará ni se dará a entender que SÁNDWICHES OLMEDO, S.L., ha autorizado el Hiperenlace o que ha supervisado o asumido de cualquier forma los servicios ofrecidos o puestos a disposición de la página web en la que se establece el Hiperenlace;</p>
+                <p class="mt-1.5">(e) Excepción hecha de aquellos signos que formen parte del mismo Hiperenlace, la página web en la que se establezca el Hiperenlace no contendrá ninguna marca, nombre comercial, rótulo de establecimiento, denominación, logotipo, eslogan u otros signos distintivos pertenecientes a SÁNDWICHES OLMEDO, S.L.,</p>
+                <p class="mt-1.5">(f) La página web en la que se establezca el Hiperenlace no contendrá informaciones o contenidos ilícitos, contrarios a la moral y a las buenas costumbres generalmente aceptadas y al orden público, así como tampoco contendrá contenidos contrarios a cualesquiera derechos de terceros. El establecimiento del Hiperenlace no implica en ningún caso la existencia de relaciones entre SÁNDWICHES OLMEDO, S.L., y el propietario de la página web en la que se establezca, ni la aceptación y aprobación por parte de SÁNDWICHES OLMEDO, S.L., de sus contenidos o servicios.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2 pt-4 border-t border-stone-100">
+            <h3 class="font-serif text-xl font-bold text-[#1C1917]">4.- Derechos de propiedad industrial e intelectual</h3>
+            <p>El Usuario se obliga a respetar los derechos de propiedad industrial de SÁNDWICHES OLMEDO, S.L., y de cualquier otro tercero. El uso o la concesión de acceso a la página Web no comportan el otorgamiento de derecho alguno sobre las marcas, nombres comerciales o cualquier otro signo distintivo que se utilicen en la misma.</p>
+            <p>El usuario podrá descargarse la página Web en su terminal siempre que sea para uso privado, sin ningún fin comercial, por lo que no podrá explotar, reproducir, distribuir, modificar, comunicar públicamente, ceder, transformar o usar el contenido de la Web con fines públicos o comerciales.</p>
+            <p>Asimismo, los Contenidos son propiedad intelectual de SÁNDWICHES OLMEDO, S.L., sin que puedan entenderse cedidos al Usuario, en virtud de lo establecido en este Aviso Legal, ninguno de los derechos de explotación o cualesquiera otros que existen o puedan existir sobre dichos Contenidos más allá de lo estrictamente necesario para el correcto uso del Sitio Web.</p>
+          </div>
+
+          <div class="space-y-2 pt-4 border-t border-stone-100">
+            <h3 class="font-serif text-xl font-bold text-[#1C1917]">5.- Duración del servicio.</h3>
+            <p>SÁNDWICHES OLMEDO, S.L., no garantiza la disponibilidad y continuidad del funcionamiento del Sitio Web. Cuando ello sea razonablemente posible, SÁNDWICHES OLMEDO, S.L., advertirá previamente de las interrupciones en el funcionamiento del Sitio Web. SÁNDWICHES OLMEDO, S.L.,, tampoco garantiza la utilidad del Sitio Web para la realización de ninguna actividad en concreto, ni su infalibilidad.</p>
+            <p>El acceso a la Web de SÁNDWICHES OLMEDO, S.L., tiene una duración indefinida; no obstante, SÁNDWICHES OLMEDO, S.L., se reserva el derecho de suspender sin previo aviso el acceso a los Usuarios que, a su juicio, incumplan las normas de utilización de su página Web y ejercer las medidas legales oportunas. Además, se reserva el derecho de restringir el acceso a algunas secciones de la Web al público en general, limitándolo únicamente a usuarios o grupo de usuarios concretos a través de la entrega de una password de acceso de la cual serán responsables.</p>
+          </div>
+
+          <div class="space-y-2 pt-4 border-t border-stone-100">
+            <h3 class="font-serif text-xl font-bold text-[#1C1917]">6.- Exclusión de responsabilidad</h3>
+            <p>SÁNDWICHES OLMEDO, S.L., realiza los máximos esfuerzos para evitar cualquier error en los contenidos de la página Web.</p>
+            <p>El website se reserva expresamente el derecho de eliminar cualquier comentario u opinión que atente contra lo establecido en el punto 3.</p>
+            <p>SÁNDWICHES OLMEDO, S.L., excluye cualquier responsabilidad por daños y perjuicios de cualquier naturaleza eventualmente derivados de:</p>
+            <ul class="list-disc pl-5 space-y-1">
+              <li>La interrupción del funcionamiento o la falta de disponibilidad de acceso a la página Web.</li>
+              <li>La privacidad y seguridad en la utilización de la página Web por parte del Usuario, y/o el acceso no consentido de terceros no autorizados.</li>
+              <li>La eventual transmisión de elementos que afecten negativamente a los sistemas informáticos.</li>
+              <li>La exactitud, exhaustividad y actualización puntual de los contenidos de su página Web.</li>
+            </ul>
+          </div>
+
+          <div class="space-y-2 pt-4 border-t border-stone-100">
+            <h3 class="font-serif text-xl font-bold text-[#1C1917]">7.- Uso de cookies</h3>
+            <p>SÁNDWICHES OLMEDO, S.L., podrá utilizar cookies para facilitar la navegación en su página Web y conocer las preferencias del Usuario permitiendo su reconocimiento. No obstante el Usuario podrá configurar su equipo para aceptar o no las cookies que recibe.</p>
+          </div>
+
+          <div class="space-y-2 pt-4 border-t border-stone-100">
+            <h3 class="font-serif text-xl font-bold text-[#1C1917]">8.- Protección de datos de carácter personal.</h3>
+            <p>Los datos de carácter personal suministrados por el Usuario en los formularios que cumplimente, serán tratados de forma automatizada e incorporados por FLOORBALL SHOP SPAIN, S.C.,a ficheros de su titularidad sobre los que se adoptarán las medidas de seguridad que requiera la legislación vigente para garantizar su confidencialidad.</p>
+            <p>Los datos personales serán exclusivamente utilizados para el fin expuesto en el formulario de recogida de datos.</p>
+            <p>SÁNDWICHES OLMEDO, S.L., garantiza el correcto uso de los datos personales y no comunicará ni cederá los datos personales a terceros, tratándolos con la confidencialidad adecuada.</p>
+            <p>Los datos que nos facilite serán incorporados a un fichero de SÁNDWICHES OLMEDO, S.L., con la finalidad de remitirle comunicaciones informativas y/o comerciales por vía de correo electrónico y del teléfono móvil. Podrá ejercitar sus derechos de acceso, rectificación, cancelación y oposición mediante comunicación escrita, dirigida a SÁNDWICHES OLMEDO, S.L., Calle Tomás Redondo, nº 2, 28033 MADRID.</p>
+          </div>
+
+          <div class="space-y-2 pt-4 border-t border-stone-100">
+            <h3 class="font-serif text-xl font-bold text-[#1C1917]">9.- Legislación y fuero</h3>
+            <p>La prestación del servicio se rige por la legislación española, siendo competentes los Tribunales de Madrid, a los que el Usuario se somete expresamente.</p>
+          </div>
+
+          <div class="space-y-4 pt-6 border-t border-stone-200">
+            <h3 class="font-serif text-2xl font-bold text-[#1C1917]">10.- Política de cookies</h3>
+            <p>Esta Web utiliza cookies propias y de terceros para ofrecerle una mejor experiencia y servicio. Al navegar o utilizar nuestros servicios el usuario acepta el uso que hacemos de las cookies. Sin embargo, el usuario tiene la opción de impedir la generación de cookies y la eliminación de las mismas mediante la selección de la correspondiente opción en su Navegador. En caso de bloquear el uso de cookies en su navegador es posible que algunos servicios o funcionalidades de la página Web no estén disponibles.</p>
+
+            <h4 class="font-bold text-[#1C1917]">POLITICA DE COOKIES</h4>
+            <p>Cookie es un fichero que se descarga en su ordenador al acceder a determinadas páginas web. Las cookies permiten a una página web, entre otras cosas, almacenar y recuperar información sobre los hábitos de navegación de un usuario o de su equipo y, dependiendo de la información que contengan y de la forma en que utilice su equipo, pueden utilizarse para reconocer al usuario.. El navegador del usuario memoriza cookies en el disco duro solamente durante la sesión actual ocupando un espacio de memoria mínimo y no perjudicando al ordenador. Las cookies no contienen ninguna clase de información personal específica, y la mayoría de las mismas se borran del disco duro al finalizar la sesión de navegador (las denominadas cookies de sesión).</p>
+            <p>La mayoría de los navegadores aceptan como estándar a las cookies y, con independencia de las mismas, permiten o impiden en los ajustes de seguridad las cookies temporales o memorizadas.</p>
+            <p>Sin su expreso consentimiento –mediante la activación de las cookies en su navegador– sandwiches olmedono enlazará en las cookies los datos memorizados con sus datos personales proporcionados en el momento del registro o la compra..</p>
+
+            <h4 class="font-bold text-[#1C1917] pt-2">¿Qué tipos de cookies utiliza esta página web?</h4>
+            <ul class="space-y-2.5">
+              <li class="bg-[#FAF7F2] rounded-xl p-4 border border-stone-200/70">Cookies técnicas: Son aquéllas que permiten al usuario la navegación a través de una página web, plataforma o aplicación y la utilización de las diferentes opciones o servicios que en ella existan como, por ejemplo, controlar el tráfico y la comunicación de datos, identificar la sesión, acceder a partes de acceso restringido, recordar los elementos que integran un pedido, realizar el proceso de compra de un pedido, realizar la solicitud de inscripción o participación en un evento, utilizar elementos de seguridad durante la navegación, almacenar contenidos para la difusión de videos o sonido o compartir contenidos a través de redes sociales.</li>
+              <li class="bg-[#FAF7F2] rounded-xl p-4 border border-stone-200/70">Cookies de personalización: Son aquéllas que permiten al usuario acceder al servicio con algunas características de carácter general predefinidas en función de una serie de criterios en el terminal del usuario como por ejemplo serian el idioma, el tipo de navegador a través del cual accede al servicio, la configuración regional desde donde accede al servicio, etc.</li>
+              <li class="bg-[#FAF7F2] rounded-xl p-4 border border-stone-200/70">Cookies de análisis: Son aquéllas que bien tratadas por nosotros o por terceros, nos permiten cuantificar el número de usuarios y así realizar la medición y análisis estadístico de la utilización que hacen los usuarios del servicio ofertado. Para ello se analiza su navegación en nuestra página web con el fin de mejorar la oferta de productos o servicios que le ofrecemos.</li>
+              <li class="bg-[#FAF7F2] rounded-xl p-4 border border-stone-200/70">Cookies publicitarias: Son aquéllas que, bien tratadas por nosotros o por terceros, nos permiten gestionar de la forma más eficaz posible la oferta de los espacios publicitarios que hay en la página web, adecuando el contenido del anuncio al contenido del servicio solicitado o al uso que realice de nuestra página web. Para ello podemos analizar sus hábitos de navegación en Internet y podemos mostrarle publicidad relacionada con su perfil de navegación.</li>
+              <li class="bg-[#FAF7F2] rounded-xl p-4 border border-stone-200/70">Cookies de publicidad comportamental: Son aquéllas que permiten la gestión, de la forma más eficaz posible, de los espacios publicitarios que, en su caso, el editor haya incluido en una página web, aplicación o plataforma desde la que presta el servicio solicitado. Estas cookies almacenan información del comportamiento de los usuarios obtenida a través de la observación continuada de sus hábitos de navegación, lo que permite desarrollar un perfil específico para mostrar publicidad en función del mismo.</li>
+            </ul>
+
+            <p>Cookies de terceros: La Web de sandwiches olmedo puede utilizar servicios de terceros que, por cuenta de prehtashop o google, recopilaran información con fines estadísticos, de uso del Site por parte del usuario y para la prestacion de otros servicios relacionados con la actividad del Website y otros servicios de Internet.</p>
+            <p>En particular, este sitio Web utiliza Google Analytics, un servicio analítico de web prestado por Google, Inc. con domicilio en los Estados Unidos con sede central en 1600 Amphitheatre Parkway, Mountain View, California 94043. Para la prestación de estos servicios, estos utilizan cookies que recopilan la información, incluida la dirección IP del usuario, que será transmitida, tratada y almacenada por Google en los términos fijados en la Web Google.com. Incluyendo la posible transmisión de dicha información a terceros por razones de exigencia legal o cuando dichos terceros procesen la información por cuenta de Google.</p>
+            <p>(En este punto la AGPD sugiere incluir cada una de las cookies de terceros utilizadas y los datos de dichos terceros. Por evidentes razones en este modelo sólo se ha incluido la Google en el uso de Analytics por ser la más extendida y común.)</p>
+            <p>El Usuario acepta expresamente, por la utilización de este Site, el tratamiento de la información recabada en la forma y con los fines anteriormente mencionados. Y asimismo reconoce conocer la posibilidad de rechazar el tratamiento de tales datos o información rechazando el uso de Cookies mediante la selección de la configuración apropiada a tal fin en su navegador. Si bien esta opción de bloqueo de Cookies en su navegador puede no permitirle el uso pleno de todas las funcionalidades del Website.</p>
+
+            <div class="bg-[#FAF7F2] rounded-2xl p-5 border border-stone-200/70 space-y-2">
+              <p class="font-bold text-[#1C1917]">Puede usted permitir, bloquear o eliminar las cookies instaladas en su equipo mediante la configuración de las opciones del navegador instalado en su ordenador:</p>
+              <div class="flex flex-wrap gap-2 pt-1">
+                <span class="px-3 py-1 rounded-full bg-white border border-stone-200 text-xs font-semibold text-[#1C1917]">Chrome</span>
+                <span class="px-3 py-1 rounded-full bg-white border border-stone-200 text-xs font-semibold text-[#1C1917]">Explorer</span>
+                <span class="px-3 py-1 rounded-full bg-white border border-stone-200 text-xs font-semibold text-[#1C1917]">Firefox</span>
+                <span class="px-3 py-1 rounded-full bg-white border border-stone-200 text-xs font-semibold text-[#1C1917]">Safari</span>
+              </div>
+              <p class="pt-2 text-xs">Si tiene dudas sobre esta política de cookies, puede contactanos en s.olmedo@hotmail.com</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+ </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-[#1C1917] text-stone-400 py-10 text-xs mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+      <p class="font-serif text-base font-bold text-white">Sándwiches Olmedo S.L. <span class="font-sans text-xs font-normal text-stone-400">· C/ Tomás Redondo 2, Madrid</span></p>
+      <div class="flex flex-wrap gap-4">
+        <a href="#aviso-legal" onclick="showPage('aviso-legal'); return false;" class="hover:text-white transition">Aviso Legal</a>
+        <a href="#contacto" onclick="showPage('contacto'); return false;" class="hover:text-white transition">Contacto</a>
+      </div>
+      <p>© 2026 Sándwiches Olmedo</p>
+    </div>
+  </footer>
+
+  <!-- ==================== VENTANA MODAL DE DETALLE DE PRODUCTO ==================== -->
+  <div id="product-modal" onclick="if(event.target === this) closeModal()" class="fixed inset-0 bg-black/65 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl relative">
+      <button onclick="closeModal()" class="absolute top-3.5 right-3.5 z-20 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-[#1C1917] shadow-md flex items-center justify-center font-bold cursor-pointer">✕</button>
+
+      <div class="relative aspect-[4/3] w-full overflow-hidden bg-white flex items-center justify-center">
+        <img id="modal-img-bg" src="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover scale-125 blur-2xl opacity-50 pointer-events-none" />
+        <img id="modal-img-fg" src="" alt="" class="relative z-10 w-full h-full object-contain p-3" />
+        <span id="modal-badge" class="hidden absolute top-3.5 left-3.5 z-20 bg-white/95 text-[#E30613] text-xs font-extrabold px-3 py-1 rounded-full shadow-sm"></span>
+      </div>
+
+      <div class="p-6 space-y-4">
+        <div class="flex items-start justify-between gap-4">
+          <h3 id="modal-title" class="font-serif text-2xl font-bold text-[#1C1917] leading-tight"></h3>
+          <div class="text-right shrink-0">
+            <span id="modal-price" class="text-2xl font-extrabold text-[#E30613]"></span>
+            <span class="block text-[10px] text-stone-400">IVA incluido</span>
+          </div>
+        </div>
+
+        <p id="modal-desc" class="text-sm text-[#57534E] leading-relaxed"></p>
+
+        <div class="flex items-center gap-3 pt-2">
+          <div class="inline-flex items-center border-2 border-stone-200 rounded-xl overflow-hidden">
+            <button onclick="changeModalQty(-1)" class="px-3.5 py-2.5 text-base font-bold hover:bg-stone-100 cursor-pointer">−</button>
+            <span id="modal-qty" class="px-3 text-sm font-extrabold">1</span>
+            <button onclick="changeModalQty(1)" class="px-3.5 py-2.5 text-base font-bold hover:bg-stone-100 cursor-pointer">+</button>
+          </div>
+          <button onclick="addModalToCart()" class="flex-1 bg-[#E30613] hover:bg-[#B8040E] text-white font-extrabold py-3 px-5 rounded-xl text-sm shadow-[0_10px_25px_-6px_rgba(227,6,19,0.4)] transition cursor-pointer">
+            Añadir al pedido
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CARRITO LATERAL (DERECHA) ==================== -->
+  <div id="cart-overlay" onclick="toggleCart(false)" class="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 hidden"></div>
+  <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-5 border-b border-stone-200 flex items-center justify-between">
+      <div>
+        <h3 class="font-serif text-xl font-bold text-[#1C1917]">Tu Pedido Olmedo</h3>
+        <p class="text-xs text-[#57534E]">Revisa tus productos antes de enviar</p>
+      </div>
+      <button onclick="toggleCart(false)" class="w-9 h-9 rounded-full bg-stone-100 hover:bg-stone-200 flex items-center justify-center font-bold cursor-pointer">✕</button>
+    </div>
+
+    <div class="bg-[#FFF1F2] px-5 py-3 border-b border-[#E30613]/10">
+      <div class="flex justify-between text-xs font-bold text-[#1C1917] mb-1.5">
+        <span id="shipping-msg"></span>
+        <span id="shipping-pct" class="text-[#E30613]">0%</span>
+      </div>
+      <div class="w-full h-2 bg-white rounded-full overflow-hidden">
+        <div id="shipping-bar" class="h-full bg-[#E30613] transition-all duration-300" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <div id="cart-items" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+
+    <div id="cart-upsell" class="mx-5 mb-3 p-3.5 rounded-2xl bg-[#FAF7F2] border border-stone-200 flex items-center justify-between gap-3">
+      <div>
+        <span class="text-[10px] font-extrabold uppercase text-[#E30613] block">¿Añadimos algo dulce?</span>
+        <p class="text-xs font-bold text-[#1C1917]">Palmeritas de Mantequilla · 10,00 €</p>
+      </div>
+      <button onclick="addToCart('palmeritas')" class="bg-white border border-[#E30613] text-[#E30613] hover:bg-[#E30613] hover:text-white text-xs font-extrabold px-3 py-1.5 rounded-xl transition cursor-pointer shrink-0">
+        + Añadir
+      </button>
+    </div>
+
+    <div class="p-5 border-t border-stone-200 bg-stone-50 space-y-3">
+      <div class="flex justify-between items-baseline">
+        <span class="text-sm font-bold text-[#57534E]">Total (IVA incluido)</span>
+        <span id="cart-total" class="text-2xl font-extrabold text-[#1C1917]">0,00 €</span>
+      </div>
+      <button onclick="checkoutEmail()" class="w-full bg-[#E30613] hover:bg-[#B8040E] text-white font-extrabold py-3.5 rounded-xl text-sm shadow-md transition cursor-pointer">
+        ✉️ Confirmar pedido por Correo
+      </button>
+    </div>
+  </aside>
+
+  <!-- BOTÓN FLOTANTE DE CORREO -->
+  <a href="mailto:s.olmedo@hotmail.com?subject=Consulta%20S%C3%A1ndwiches%20Olmedo&body=Hola%20S%C3%A1ndwiches%20Olmedo%2C%20me%20gustar%C3%ADa%20informaci%C3%B3n%20para%20un%20pedido." class="fixed bottom-5 right-5 z-30 bg-[#1C1917] hover:bg-[#E30613] text-white font-bold px-4 py-3 rounded-full shadow-xl flex items-center gap-2 text-sm animate-pulse-soft transition">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+    <span class="hidden sm:inline">Escríbenos</span>
+  </a>
+
+  <!-- TOAST DE CONFIRMACIÓN -->
+  <div id="toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 bg-[#1C1917] text-white text-xs sm:text-sm font-bold px-5 py-3 rounded-full shadow-2xl opacity-0 pointer-events-none transition-opacity duration-300 z-50"></div>
+
+  <!-- ==================== LÓGICA JAVASCRIPT ==================== -->
+  <script>
+    const CONTACT_EMAIL = "s.olmedo@hotmail.com";
+
+    const SECCIONES = [
+      { id: "packs", nombre: "Packs Catering", icono: "🎉" },
+      { id: "individuales", nombre: "Packs Individuales", icono: "🍱" },
+      { id: "sandwiches", nombre: "Sándwiches", icono: "🥪" },
+      { id: "salado", nombre: "Tablas y Salado", icono: "🧀" },
+      { id: "dulces", nombre: "Dulces y Tartas", icono: "🥐" },
+      { id: "bebidas", nombre: "Bebidas", icono: "🥤" }
+    ];
+
+    const PAGE_IDS = [
+      'inicio',
+      'catalogo',
+      'embudo-catering',
+      'envio',
+      'historia',
+      'contacto',
+      'nuestros-clientes',
+      'fotos-eventos',
+      'aviso-legal'
+    ];
+
+    const CATALOGO = [
+      // ==================== PACKS CATERING ====================
+      { id: "pack-30", nombre: "Oferta Pack 30 Sándwiches", categoria: "packs", precio: 42.00, badge: "¡En Oferta!", descripcion: "Surtido de 30 sándwiches artesanales variados listos para servir. Ideal para oficinas y reuniones.", foto: "https://www.sandwichesolmedo.com/197-large_default/oferta-pack-30-sandwiches.jpg" },
+      { id: "pack-celebracion", nombre: "Pack Celebración", categoria: "packs", precio: 125.00, badge: "Top Eventos", descripcion: "Paletilla ibérica, chorizo y salchichón, empanada, brochetas cherry y mozzarella, mousse de pato, tabla de quesos, mini volauvent y pasteles.", foto: "https://www.sandwichesolmedo.com/199-large_default/pack-navidad.jpg" },
+      { id: "catering-infantil", nombre: "Catering Infantil", categoria: "packs", precio: 110.00, badge: "Cumpleaños", descripcion: "1 bandeja mini-burger, 1 bandeja nuggets, 8 sándwiches jamón y queso, 8 de Nocilla, 1 bandeja croquetas, 1 tortilla de patatas, 1 tarta y 8 bolsas de chuches.", foto: "https://www.sandwichesolmedo.com/177-large_default/catering-infantil.jpg" },
+      { id: "pack-4", nombre: "Pack 4 Personas", categoria: "packs", precio: 58.00, badge: "4 Personas", descripcion: "12 sándwiches, 1 bandeja de mini burguers, 1/2 empanada (500 g), 1 bandeja de croquetas y 4 brochetas de fruta.", foto: "https://www.sandwichesolmedo.com/201-large_default/pack-4-personas.jpg" },
+      { id: "pack-6", nombre: "Pack 6 Personas", categoria: "packs", precio: 85.00, badge: "6 Personas", descripcion: "12 sándwiches variados, tortilla de patata, quiches, mini brochetas de pollo, croquetas y mini bollería.", foto: "https://www.sandwichesolmedo.com/200-large_default/pack-6-personas.jpg" },
+      { id: "pack-8-10", nombre: "Pack 8-10 Personas", categoria: "packs", precio: 110.00, badge: "¡En Oferta!", descripcion: "Surtido completo de catering para 8 a 10 personas con sándwiches, empanada, mini burguers, croquetas, brochetas y postre a elegir.", foto: "https://www.sandwichesolmedo.com/198-large_default/pack-8-10-personas.jpg" },
+
+      // ==================== PACKS INDIVIDUALES ====================
+      { id: "bandeja-individual", nombre: "Bandejas Menú Individuales", categoria: "individuales", precio: 10.50, badge: "Envasado Individual", descripcion: "2 sándwiches a elegir, 1 bocatín (tortilla, jamón o pavo) y ensalada individual.", foto: "https://www.sandwichesolmedo.com/111-large_default/bandejas-menu-individuales.jpg" },
+      { id: "bandeja-postre", nombre: "Bandeja Individual con Postre", categoria: "individuales", precio: 12.60, badge: "Con Fruta/Postre", descripcion: "Menú individual completo con sándwiches, bocatín, ensalada y postre/fruta de temporada.", foto: "https://www.sandwichesolmedo.com/112-large_default/bandeja-individual-con-postre.jpg" },
+      { id: "menu-completo", nombre: "Menú Completo", categoria: "individuales", precio: 15.50, badge: "Con Bebida", descripcion: "Caja individual lista para llevar con bocadillo/sándwich, ensalada, dulce y bebida refrescante.", foto: "https://www.sandwichesolmedo.com/137-large_default/menu-completo.jpg" },
+      { id: "box-1", nombre: "Box 1", categoria: "individuales", precio: 16.00, badge: "Caja Catering", descripcion: "2 sándwiches a elegir, ensalada pequeña, pincho de tortilla y mini bollería o vasito de fruta.", foto: "https://www.sandwichesolmedo.com/117-large_default/box-1.jpg" },
+      { id: "box-2", nombre: "Box 2", categoria: "individuales", precio: 16.00, badge: "Con Croquetas", descripcion: "Bocatín a elegir, ensalada pequeña, tapa de 3 croquetas de jamón ibérico y vasito de fruta o dulce.", foto: "https://www.sandwichesolmedo.com/118-large_default/box-2.jpg" },
+      { id: "box-3", nombre: "Box 3", categoria: "individuales", precio: 16.00, badge: "Con Mini Burgers", descripcion: "2 mini hamburguesas, 5 mini brochetas de pollo, 1 tapa de croquetas de jamón (3 uds) y mini bollería o fruta.", foto: "https://www.sandwichesolmedo.com/119-large_default/box-3.jpg" },
+      { id: "box-4", nombre: "Box 4", categoria: "individuales", precio: 10.00, badge: "Económico", descripcion: "Caja individual con 2 sándwiches a elegir, porción de empanada y pincho de tortilla de patata.", foto: "https://www.sandwichesolmedo.com/120-large_default/box-4.jpg" },
+      { id: "box-5-veggie", nombre: "Box 5 (Vegetariano)", categoria: "individuales", precio: 16.00, badge: "Vegetariano", descripcion: "Caja catering 100% vegetariana con sándwich vegetal, ensalada, brochetas cherry-mozzarella, fruta y dulce.", foto: "https://www.sandwichesolmedo.com/121-large_default/box-5-vegetariano.jpg" },
+
+      // ==================== SÁNDWICHES ====================
+      { id: "sw-vegetal", nombre: "Sándwich Vegetal", categoria: "sandwiches", precio: 1.45, badge: "Clásico", descripcion: "Pan de molde tierno sin corteza elaborado cada mañana con relleno vegetal fresco.", foto: "https://www.sandwichesolmedo.com/24-large_default/vegetal.jpg" },
+      { id: "sw-mousse-pato", nombre: "Sándwich Mousse de Pato", categoria: "sandwiches", precio: 1.45, badge: "Gourmet", descripcion: "Suave mousse de pato artesano sobre nuestro pan de molde fresco recién preparado.", foto: "https://www.sandwichesolmedo.com/26-large_default/mousse-de-pato.jpg" },
+      { id: "sw-atun-tomate", nombre: "Sándwich Atún con Tomate", categoria: "sandwiches", precio: 1.45, badge: "", descripcion: "Clásico relleno jugoso de atún combinado con salsa de tomate natural.", foto: "https://www.sandwichesolmedo.com/28-large_default/atun-con-tomate.jpg" },
+      { id: "sw-pavo-lechuga", nombre: "Sándwich Pavo y Lechuga", categoria: "sandwiches", precio: 1.45, badge: "Ligero", descripcion: "Pechuga de pavo fresca acompañada de lechuga crujiente en pan de molde tierno.", foto: "https://www.sandwichesolmedo.com/30-large_default/pavo-y-lechuga.jpg" },
+      { id: "sw-pollo-curry", nombre: "Sándwich Pollo al Curry", categoria: "sandwiches", precio: 1.45, badge: "Favorito", descripcion: "Pechuga de pollo con nuestra suave salsa curry y toque de cebolla crujiente.", foto: "https://www.sandwichesolmedo.com/32-large_default/pollo-al-curry.jpg" },
+      { id: "sw-pollo-alioli", nombre: "Sándwich Pollo Ali-Oli", categoria: "sandwiches", precio: 1.45, badge: "", descripcion: "Jugosa pechuga de pollo aderezada con una cremosa salsa ali-oli suave.", foto: "https://www.sandwichesolmedo.com/34-large_default/pollo-ali-oli.jpg" },
+      { id: "sw-cangrejo", nombre: "Sándwich Cangrejo con Lechuga", categoria: "sandwiches", precio: 1.45, badge: "", descripcion: "Fresco relleno de palitos de cangrejo con salsa suave y lechuga picada.", foto: "https://www.sandwichesolmedo.com/36-large_default/cangrejo-con-lechuga.jpg" },
+      { id: "sw-queso-nueces", nombre: "Sándwich Queso con Nueces y Rúcula", categoria: "sandwiches", precio: 1.45, badge: "Vegetariano", descripcion: "Cremoso queso untado con nueces troceadas y hojas frescas de rúcula.", foto: "https://www.sandwichesolmedo.com/38-large_default/queso-con-nueces-y-rucula.jpg" },
+      { id: "sw-queso-cabra", nombre: "Sándwich Queso de Cabra y Cebolla Caramelizada", categoria: "sandwiches", precio: 1.45, badge: "Vegetariano", descripcion: "Irresistible contraste dulce-salado de queso de cabra fundente y cebolla caramelizada.", foto: "https://www.sandwichesolmedo.com/40-large_default/queso-de-cabra-y-cebolla-caramelizada.jpg" },
+      { id: "sw-jamon-queso", nombre: "Sándwich Jamón y Queso", categoria: "sandwiches", precio: 1.45, badge: "Clásico", descripcion: "El clásico imprescindible de jamón york y queso fundente sobre pan tierno.", foto: "https://www.sandwichesolmedo.com/42-large_default/jamon-y-queso.jpg" },
+      { id: "sw-atun-pimientos", nombre: "Sándwich Atún con Pimientos", categoria: "sandwiches", precio: 1.45, badge: "", descripcion: "Atún jugoso mezclado con pimientos asados dulces sobre pan de molde fresco.", foto: "https://www.sandwichesolmedo.com/44-large_default/atun-con-pimientos.jpg" },
+      { id: "sw-jamon-huevo", nombre: "Sándwich Jamón y Huevo", categoria: "sandwiches", precio: 1.45, badge: "", descripcion: "Combinación tradicional de jamón york tierno y huevo cocido con toque cremoso.", foto: "https://www.sandwichesolmedo.com/47-large_default/jamon-y-huevo.jpg" },
+      { id: "sw-tortilla", nombre: "Sándwich Tortilla de Patata (2 Salsas)", categoria: "sandwiches", precio: 1.45, badge: "Casero", descripcion: "Jugosa tortilla de patata casera acompañada de nuestras dos salsas especiales.", foto: "https://www.sandwichesolmedo.com/48-large_default/tortilla-de-patata-2-salsas.jpg" },
+      { id: "sw-ensaladilla", nombre: "Sándwich Ensaladilla Rusa", categoria: "sandwiches", precio: 1.45, badge: "Favorito", descripcion: "Receta casera con atún, patata, mayonesa, huevo cocido, pimiento, guisante y zanahoria.", foto: "https://www.sandwichesolmedo.com/50-large_default/ensaladilla-rusa.jpg" },
+      { id: "sw-vegano", nombre: "Sándwich Vegano", categoria: "sandwiches", precio: 1.45, badge: "100% Vegano", descripcion: "Elaborado exclusivamente con ingredientes vegetales frescos, envasado e identificado.", foto: "vegano.png" },
+      { id: "sw-dobles", nombre: "Sándwiches Dobles", categoria: "sandwiches", precio: 3.50, badge: "Pan Multicereal", descripcion: "Formato doble gourmet en pan especial con rellenos seleccionados y envasado individual.", foto: "https://www.sandwichesolmedo.com/130-large_default/sandwiches-sobles.jpg" },
+      { id: "sw-singluten", nombre: "Sándwiches Sin Gluten", categoria: "sandwiches", precio: 4.40, badge: "Sin Gluten", descripcion: "Preparados y envasados individualmente con seguridad para personas celíacas.", foto: "https://www.sandwichesolmedo.com/170-large_default/sandwiches-sin-gluten.jpg" },
+
+      // ==================== TABLAS, ENSALADAS Y SALADO ====================
+      { id: "mini-burguer-vacuno", nombre: "Bandeja Mini Burguer Vacuno", categoria: "salado", precio: 14.40, badge: "Bandeja Evento", descripcion: "Bandeja de mini hamburguesas de carne de vacuno jugosas con lechuga y salsa.", foto: "https://www.sandwichesolmedo.com/221-large_default/bandeja-mini-burguer-vacuno.jpg" },
+      { id: "mini-burguer-salmon", nombre: "Bandeja Mini Burguer Salmón", categoria: "salado", precio: 14.40, badge: "Gourmet", descripcion: "Bandeja de mini hamburguesas suaves de salmón listas para servir en cócteles y eventos.", foto: "https://www.sandwichesolmedo.com/222-large_default/bandeja-mini-burguer-salmon.jpg" },
+      { id: "medias-noches", nombre: "Medias Noches (Pan Brioche)", categoria: "salado", precio: 1.80, badge: "Pan Brioche", descripcion: "Tiernas medias noches de pan brioche rellenas al gusto (unidad).", foto: "https://www.sandwichesolmedo.com/54-large_default/medias-noches-pan-brioche.jpg" },
+      { id: "bocadillo-1ud", nombre: "Bocadillo (1 Ud)", categoria: "salado", precio: 5.50, badge: "Recién hecho", descripcion: "Bocadillo crujiente recién preparado con relleno a elegir.", foto: "https://www.sandwichesolmedo.com/78-large_default/bocadillo.jpg" },
+      { id: "bocadillo-sg", nombre: "Bocadillos Sin Gluten", categoria: "salado", precio: 5.50, badge: "Sin Gluten", descripcion: "Bocadillo en pan sin gluten envasado de forma segura (tortilla, jamón o pavo).", foto: "https://www.sandwichesolmedo.com/173-large_default/bocadillos-sin-gluten.jpg" },
+      { id: "ensalada-250", nombre: "Ensalada (250 cc)", categoria: "salado", precio: 4.00, badge: "Fresco", descripcion: "Ensalada individual fresca recién preparada (rusa, mixta o pollo).", foto: "https://www.sandwichesolmedo.com/92-large_default/ensaladilla-rusa-1-ud.jpg" },
+      { id: "ensalada-700", nombre: "Ensalada Grande (700 cc)", categoria: "salado", precio: 7.00, badge: "Plato Único", descripcion: "Formato grande de 700 cc ideal como comida saludable completa.", foto: "https://www.sandwichesolmedo.com/93-large_default/ensalada-1-ud.jpg" },
+      { id: "ensalada-vegana", nombre: "Ensalada Vegana Grande (700 cc)", categoria: "salado", precio: 7.00, badge: "100% Vegana", descripcion: "Ensalada completa de 700 cc con brotes tiernos, verduras frescas y aceitunas.", foto: "https://www.sandwichesolmedo.com/167-large_default/ensalada-vegana.jpg" },
+      { id: "vasitos-ensaladilla", nombre: "Bandeja 12 Vasitos Ensaladilla", categoria: "salado", precio: 18.50, badge: "12 Vasitos", descripcion: "12 vasitos individuales de nuestra ensaladilla rusa casera listos para cóctel.", foto: "https://www.sandwichesolmedo.com/212-large_default/bandeja-12-vasitos-ensaladila.jpg" },
+      { id: "petit-pain", nombre: "Petit Pain (20 Uds)", categoria: "salado", precio: 16.50, badge: "20 Unidades", descripcion: "Bandeja de 20 pulguitas variadas de pan crujiente con embutidos y rellenos selectos.", foto: "https://www.sandwichesolmedo.com/56-large_default/petit-pain.jpg" },
+      { id: "mini-wraps", nombre: "Mini Wraps (550 Grs)", categoria: "salado", precio: 19.00, badge: "Fresco", descripcion: "Surtido variado de mini wraps enrollados con ingredientes frescos, ideales para cócteles.", foto: "https://www.sandwichesolmedo.com/88-large_default/mini-wraps.jpg" },
+      { id: "bocaditos", nombre: "Bocaditos Rellenos (30 Uds)", categoria: "salado", precio: 18.00, badge: "30 Unidades", descripcion: "Bandeja de 30 bocaditos salados variados, perfectos para compartir en celebraciones.", foto: "https://www.sandwichesolmedo.com/58-large_default/bocaditos-rellenos.jpg" },
+      { id: "volauvent", nombre: "Mini Volauvent (24 Uds)", categoria: "salado", precio: 15.50, badge: "24 Unidades", descripcion: "Bandeja de 24 mini vol-au-vent de hojaldre crujiente con rellenos variados de cóctel.", foto: "https://www.sandwichesolmedo.com/75-large_default/mini-volauvent.jpg" },
+      { id: "tartaletas", nombre: "Tartaletas Saladas", categoria: "salado", precio: 15.50, badge: "Cóctel", descripcion: "Bandeja surtida de tartaletas artesanas con cremas y rellenos gourmet.", foto: "https://www.sandwichesolmedo.com/161-large_default/tartaletas.jpg" },
+      { id: "tortilla", nombre: "Tortilla de Patata (1 Ud)", categoria: "salado", precio: 9.00, badge: "Casera", descripcion: "Nuestra clásica tortilla de patata entera y jugosa, recién cuajada.", foto: "https://www.sandwichesolmedo.com/60-large_default/tortilla-de-patata.jpg" },
+      { id: "empanada-atun", nombre: "Empanada de Atún (1 Kg)", categoria: "salado", precio: 15.50, badge: "1 Kg", descripcion: "Empanada tradicional de atún con pisto casero y hojaldre dorado.", foto: "https://www.sandwichesolmedo.com/61-large_default/empanada-de-atun.jpg" },
+      { id: "empanada-carne", nombre: "Empanada de Carne (1 Kg)", categoria: "salado", precio: 15.50, badge: "1 Kg", descripcion: "Empanada artesana de carne picada guisada con sofrito tradicional.", foto: "https://www.sandwichesolmedo.com/206-large_default/empanada-de-carne-1kg.jpg" },
+      { id: "mousse-pato-3pcs", nombre: "Mousse de Pato (3 Pcs)", categoria: "salado", precio: 11.00, badge: "Con Tostadas", descripcion: "Bandeja de 3 piezas de mousse de pato acompañadas de pan tostado listo para untar.", foto: "https://www.sandwichesolmedo.com/94-large_default/mousse-de-pato-3-pcs.jpg" },
+      { id: "brochetas", nombre: "Mini Brochetas de Tomate Cherry y Mozzarella", categoria: "salado", precio: 19.50, badge: "Vegetariano", descripcion: "Bandeja fresca de mini brochetas caprese de tomate cherry y mozzarella.", foto: "https://www.sandwichesolmedo.com/101-large_default/mini-brochetas-de-tomate-cherry-y-queso.jpg" },
+      { id: "brochetas-lacon", nombre: "Brochetas de Lacón (12 Uds)", categoria: "salado", precio: 14.40, badge: "12 Unidades", descripcion: "Bandeja de 12 brochetas de lacón con toque de pimentón y guarnición fresca.", foto: "https://www.sandwichesolmedo.com/226-large_default/brochetas-de-lacon.jpg" },
+      { id: "tabla-quesos", nombre: "Tabla de Quesos y Nueces (300 g)", categoria: "salado", precio: 14.50, badge: "300 grs", descripcion: "Surtido seleccionado de quesos cortados con nueces peladas y picos.", foto: "https://www.sandwichesolmedo.com/104-large_default/tabla-de-quesos-y-nueces-300g.jpg" },
+      { id: "queso-semicurado", nombre: "Queso Semicurado (250 Grs)", categoria: "salado", precio: 11.00, badge: "250 grs", descripcion: "Tabla de cuñas de queso semicurado presentadas con rosquillas artesanales.", foto: "https://www.sandwichesolmedo.com/68-large_default/queso-semicurado.jpg" },
+      { id: "paletilla-iberica", nombre: "Paletilla Ibérica (250 Grs)", categoria: "salado", precio: 24.00, badge: "Ibérico", descripcion: "250 g de paletilla ibérica cortada fina y presentada en bandeja con picos.", foto: "https://www.sandwichesolmedo.com/64-large_default/jamon-iberico.jpg" },
+      { id: "lomo-iberico", nombre: "Lomo Ibérico (250 Grs)", categoria: "salado", precio: 24.00, badge: "Ibérico", descripcion: "250 g de caña de lomo ibérico en lonchas finas con picos crujientes.", foto: "https://www.sandwichesolmedo.com/65-large_default/lomo-iberico.jpg" },
+      { id: "tabla-iberica", nombre: "Mixta de Chorizo y Salchichón Ibérico (250 Grs)", categoria: "salado", precio: 13.00, badge: "250 grs", descripcion: "Bandeja de 250 gramos de chorizo y salchichón ibérico con picos.", foto: "https://www.sandwichesolmedo.com/102-large_default/salchichon-iberico.jpg" },
+      { id: "sg-bocatines", nombre: "Sin Gluten Bandeja de Bocatines (8 Uds)", categoria: "salado", precio: 20.00, badge: "Sin Gluten", descripcion: "Bandeja de 8 bocatines variados sin gluten preparados con máxima seguridad.", foto: "https://www.sandwichesolmedo.com/211-large_default/sin-gluten-bandeja-de-bocatines.jpg" },
+      { id: "sg-saladitos", nombre: "Sin Gluten Bandeja de Saladitos (8 Uds)", categoria: "salado", precio: 21.00, badge: "Sin Gluten", descripcion: "Bandeja de 8 saladitos de hojaldre sin gluten rellenos variados.", foto: "https://www.sandwichesolmedo.com/210-large_default/sin-gluten-bandeja-de-saladitos.jpg" },
+      { id: "brochetas-pollo", nombre: "Mini Brochetas de Pollo con Salsa Mostaza y Miel (20 Uds)", categoria: "salado", precio: 14.50, badge: "20 Unidades", descripcion: "Bandeja de 20 brochetas tiernas de pollo aderezadas con salsa mostaza y miel.", foto: "https://www.sandwichesolmedo.com/70-large_default/mini-brochetas-de-pollo.jpg" },
+      { id: "mini-empanadillas", nombre: "Mini Empanadillas de Atún", categoria: "salado", precio: 9.50, badge: "Crujientes", descripcion: "Bandeja de mini empanadillas caseras rellenas de atún y tomate.", foto: "https://www.sandwichesolmedo.com/81-large_default/mini-empanadillas-de-atun-18-unds.jpg" },
+      { id: "croquetas-jamon", nombre: "Croquetas de Jamón Ibérico", categoria: "salado", precio: 15.00, badge: "Caseras", descripcion: "Bandeja de croquetas cremosas de jamón ibérico recién fritas.", foto: "https://www.sandwichesolmedo.com/82-large_default/croquetas-de-jamon-iberico.jpg" },
+      { id: "nuggets-pollo", nombre: "Nuggets de Pollo", categoria: "salado", precio: 13.00, badge: "Crujientes", descripcion: "Bandeja de nuggets crujientes de pechuga de pollo, ideales para niños y eventos.", foto: "https://www.sandwichesolmedo.com/181-large_default/nuguets-de-pollo.jpg" },
+      { id: "quiches", nombre: "Quiches (600 Grs)", categoria: "salado", precio: 17.00, badge: "600 grs", descripcion: "Bandeja surtida de porciones de quiches saladas artesanas listas para picar.", foto: "https://www.sandwichesolmedo.com/72-large_default/quiches.jpg" },
+      { id: "croissants", nombre: "Bandeja 12 Croissant Rellenos", categoria: "salado", precio: 16.50, badge: "12 Unidades", descripcion: "12 mini croissants recién horneados rellenos de jamón y queso y vegetal con atún.", foto: "https://www.sandwichesolmedo.com/207-large_default/bandeja-12-croissant-rellenos.jpg" },
+      { id: "gildas-pinchos", nombre: "Gildas y Pinchos Mixtos (12 Uds)", categoria: "salado", precio: 12.00, badge: "12 Unidades", descripcion: "Bandeja de 12 banderillas clásicas, gildas y pinchos variados de aperitivo.", foto: "https://www.sandwichesolmedo.com/217-large_default/gildas-y-pinchos-mixtos-12-unid.jpg" },
+
+      // ==================== DULCES Y DESAYUNOS ====================
+      { id: "vasito-fruta", nombre: "Vasito de Fruta (1 Ud)", categoria: "dulces", precio: 3.50, badge: "Fresco", descripcion: "Fruta fresca de temporada pelada y cortada al día en vasito individual.", foto: "https://www.sandwichesolmedo.com/96-large_default/vasito-de-fruta.jpg" },
+      { id: "brocheta-fruta", nombre: "Brocheta de Fruta (1 Ud)", categoria: "dulces", precio: 1.40, badge: "Healthy", descripcion: "Brocheta individual de fruta variada recién cortada.", foto: "https://www.sandwichesolmedo.com/97-large_default/brocheta-de-fruta-1-und.jpg" },
+      { id: "mini-bolleria", nombre: "Mini Bollería (18 Uds)", categoria: "dulces", precio: 14.50, badge: "18 Unidades", descripcion: "Bandeja surtida con 18 piezas de mini croissants, napolitanas, lazos y rosquillas.", foto: "https://www.sandwichesolmedo.com/138-large_default/mini-bolleria-18-uds.jpg" },
+      { id: "muffins-brownies", nombre: "Muffins y Brownies (Bandeja 18 Uds)", categoria: "dulces", precio: 18.00, badge: "18 Unidades", descripcion: "Combinado irresistible de mini muffins variados y bocados de brownie de chocolate.", foto: "https://www.sandwichesolmedo.com/159-large_default/muffins-y-brownies-bandeja-de-18-uds.jpg" },
+      { id: "palmeritas-vital", nombre: "Palmeritas Vitalcereales", categoria: "dulces", precio: 9.50, badge: "Cereales", descripcion: "Bandeja de palmeritas crujientes elaboradas con cereales.", foto: "https://www.sandwichesolmedo.com/160-large_default/palmeritas-vitalcereales-.jpg" },
+      { id: "pasteles-variados", nombre: "Pasteles Variados (800/400 g)", categoria: "dulces", precio: 28.00, badge: "Pastelería", descripcion: "Surtido selecto de pastelería tradicional para celebraciones y sobremesas.", foto: "https://www.sandwichesolmedo.com/182-large_default/pasteles-variados.jpg" },
+      { id: "donuts-variados", nombre: "Bandeja Donuts Variados", categoria: "dulces", precio: 11.00, badge: "Desayunos", descripcion: "Bandeja surtida de mini donuts glaseados y bañados en chocolate.", foto: "https://www.sandwichesolmedo.com/205-large_default/bandeja-donuts-variados.jpg" },
+      { id: "sg-bizcocho-choco", nombre: "Sin Gluten Bizcocho de Chocolate", categoria: "dulces", precio: 2.00, badge: "Sin Gluten", descripcion: "Bizcocho individual esponjoso de chocolate sin gluten (envasado individual).", foto: "https://www.sandwichesolmedo.com/216-large_default/sin-gluten-bizcocho-de-chocolate.jpg" },
+      { id: "sg-bizcocho-limon", nombre: "Sin Gluten Bizcocho de Limón", categoria: "dulces", precio: 2.00, badge: "Sin Gluten", descripcion: "Bizcocho individual esponjoso de limón sin gluten (aprox. 60 g).", foto: "https://www.sandwichesolmedo.com/216-large_default/sin-gluten-bizcocho-de-chocolate.jpg" },
+      { id: "sg-bizcocho-coco", nombre: "Sin Gluten Bizcocho de Coco", categoria: "dulces", precio: 2.00, badge: "Sin Gluten", descripcion: "Bizcocho individual esponjoso de coco sin gluten (envasado individual).", foto: "https://www.sandwichesolmedo.com/216-large_default/sin-gluten-bizcocho-de-chocolate.jpg" },
+      { id: "yogures", nombre: "Bandeja 8 Vasitos de Yogures", categoria: "dulces", precio: 13.00, badge: "8 Vasitos", descripcion: "8 vasitos individuales de yogur natural con toppings variados (galleta, fruta y chocolate).", foto: "https://www.sandwichesolmedo.com/213-large_default/bandeja-8-vasitos-de-yogures-.jpg" },
+      { id: "palmeritas", nombre: "Palmeritas de Mantequilla", categoria: "dulces", precio: 10.00, badge: "Crujientes", descripcion: "Cajas de palmeritas artesanas de hojaldre y mantequilla (naturales y chocolate).", foto: "https://www.sandwichesolmedo.com/142-large_default/palmeritas-de-mantequilla.jpg" },
+      { id: "pastas-mantequilla", nombre: "Bandeja Pastas Mantequilla", categoria: "dulces", precio: 11.50, badge: "Café y Té", descripcion: "Bandeja de pastas artesanas de mantequilla bañadas en chocolate negro, blanco y natural.", foto: "https://www.sandwichesolmedo.com/208-large_default/bandeja-pastas-mantequilla.jpg" },
+      { id: "berlinas", nombre: "Berlinas Rellenas Variadas", categoria: "dulces", precio: 14.40, badge: "Surtido", descripcion: "Bandeja de berlinas esponjosas con rellenos variados de crema y chocolate.", foto: "https://www.sandwichesolmedo.com/223-large_default/berlinas-rellenas-variadas.jpg" },
+      { id: "palmeritas-fondant", nombre: "Bandeja Palmeritas Fondant (8 Uds)", categoria: "dulces", precio: 14.40, badge: "8 Unidades", descripcion: "Bandeja de 8 palmeritas grandes bañadas en chocolate fondant.", foto: "https://www.sandwichesolmedo.com/224-large_default/bandeja-palmeritas-fondant-8-uds.jpg" },
+      { id: "cookies-12", nombre: "Bandeja de Cookies (12 Uds)", categoria: "dulces", precio: 14.40, badge: "12 Unidades", descripcion: "Bandeja de 12 cookies artesanas variadas con pepitas de chocolate y cacao.", foto: "https://www.sandwichesolmedo.com/225-large_default/bandeja-de-cookies.jpg" },
+      { id: "tarta-zanahoria", nombre: "Tarta de Zanahoria", categoria: "dulces", precio: 36.00, badge: "Tarta Entera", descripcion: "Esponjosa tarta casera de zanahoria con cobertura cremosa, ideal para celebraciones.", foto: "https://www.sandwichesolmedo.com/107-large_default/tarta-de-zanahoria.jpg" },
+      { id: "tarta-chocolate", nombre: "Tarta de Chocolate", categoria: "dulces", precio: 36.00, badge: "Tarta Entera", descripcion: "Intensa tarta de chocolate artesana con cobertura brillante, lista para cortar y servir.", foto: "https://www.sandwichesolmedo.com/108-large_default/tarta-de-chocolate.jpg" },
+      { id: "tarta-queso", nombre: "Tarta de Queso", categoria: "dulces", precio: 36.00, badge: "Tarta Entera", descripcion: "Suave y cremosa tarta de queso tradicional, perfecta para eventos y cumpleaños.", foto: "https://www.sandwichesolmedo.com/109-large_default/tarta-de-queso.jpg" },
+
+      // ==================== BEBIDAS ====================
+      { id: "refresco", nombre: "Refresco", categoria: "bebidas", precio: 1.80, badge: "330 ml", descripcion: "Lata fría a elegir: Coca-Cola, Coca-Cola Zero Azúcar, Fanta Naranja o Fanta Limón.", foto: "https://www.sandwichesolmedo.com/227-large_default/refresco.jpg" },
+      { id: "cerveza-mahou", nombre: "Cerveza Mahou", categoria: "bebidas", precio: 2.00, badge: "Clásica / Sin", descripcion: "Lata de cerveza Mahou Clásica o Mahou Sin Alcohol lista para servir.", foto: "https://www.sandwichesolmedo.com/228-large_default/cerveza-mahou-.jpg" },
+      { id: "agua-500", nombre: "Agua 500 ml", categoria: "bebidas", precio: 1.10, badge: "500 ml", descripcion: "Botella individual de agua mineral natural de 500 ml.", foto: "https://www.sandwichesolmedo.com/91-large_default/agua-500ml.jpg" }
+    ];
+
+    let currentCategory = 'packs';
+    let cart = [];
+    try {
+      cart = JSON.parse(localStorage.getItem('olmedo_cart') || '[]');
+    } catch (e) {
+      cart = [];
+    }
+    let currentOccasion = 'reunion';
+    let funnelRecommendation = [];
+    let modalProductId = null;
+    let modalQty = 1;
+
+    const formatEUR = (num) => num.toFixed(2).replace('.', ',') + ' €';
+
+    function saveCart() {
+      try {
+        localStorage.setItem('olmedo_cart', JSON.stringify(cart));
+      } catch (e) {}
+    }
+
+    function openEmailClient(subject, body) {
+      window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    }
+
+    // ==================== NAVEGACIÓN POR PÁGINAS (SIN SCROLL INFINITO) ====================
+    function showPage(pageId) {
+      const target = PAGE_IDS.includes(pageId) ? pageId : 'inicio';
+      PAGE_IDS.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (id === target) el.classList.remove('hidden');
+        else el.classList.add('hidden');
+      });
+
+      document.querySelectorAll('.nav-link').forEach(link => {
+        if (link.dataset.page === target) {
+          link.classList.add('text-[#E30613]');
+          link.classList.remove('text-[#57534E]');
+        } else {
+          link.classList.remove('text-[#E30613]');
+          link.classList.add('text-[#57534E]');
+        }
+      });
+
+      if (window.location.hash !== '#' + target) {
+        history.pushState({ pageId: target }, '', '#' + target);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    window.addEventListener('popstate', () => {
+      const hash = window.location.hash.replace('#', '');
+      showPage(PAGE_IDS.includes(hash) ? hash : 'inicio');
+    });
+
+    // ==================== CATÁLOGO Y NAVEGACIÓN ====================
+    function buildNavigation() {
+      const tabsEl = document.getElementById('category-tabs');
+      const menuEl = document.getElementById('menu-categories-list');
+
+      tabsEl.innerHTML = SECCIONES.map(sec => {
+        const count = CATALOGO.filter(p => p.categoria === sec.id).length;
+        const active = sec.id === currentCategory ? 'tab-active' : 'bg-white text-[#57534E] hover:border-[#E30613] hover:text-[#E30613]';
+        return `<button onclick="setCategory('${sec.id}')" data-cat="${sec.id}" class="cat-tab ${active} shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-bold border border-stone-200 transition cursor-pointer flex items-center gap-1.5">
+          <span>${sec.icono}</span>
+          <span>${sec.nombre}</span>
+          <span class="opacity-70 text-[11px]">(${count})</span>
+        </button>`;
+      }).join('');
+
+      menuEl.innerHTML = SECCIONES.map(sec => {
+        const count = CATALOGO.filter(p => p.categoria === sec.id).length;
+        const isCurrent = sec.id === currentCategory;
+        return `<button onclick="jumpToCategory('${sec.id}')" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left transition cursor-pointer ${isCurrent ? 'bg-[#FFF1F2] text-[#E30613] font-extrabold' : 'hover:bg-stone-100 text-[#57534E] font-semibold'}">
+          <span class="flex items-center gap-2.5 text-sm">
+            <span>${sec.icono}</span>
+            <span>${sec.nombre}</span>
+          </span>
+          <span class="text-xs px-2 py-0.5 rounded-full ${isCurrent ? 'bg-[#E30613] text-white' : 'bg-stone-100 text-[#57534E]'}">${count}</span>
+        </button>`;
+      }).join('');
+    }
+
+    function setCategory(cat) {
+      currentCategory = cat;
+      document.getElementById('search-input').value = '';
+      document.getElementById('clear-search').classList.add('hidden');
+      const sec = SECCIONES.find(s => s.id === cat);
+      document.getElementById('section-heading').textContent = sec ? sec.nombre : 'Nuestra Carta';
+      buildNavigation();
+      renderCatalog();
+    }
+
+    function jumpToCategory(cat) {
+      setCategory(cat);
+      toggleMobileMenu(false);
+      showPage('catalogo');
+    }
+
+    function clearSearch() {
+      document.getElementById('search-input').value = '';
+      document.getElementById('clear-search').classList.add('hidden');
+      const sec = SECCIONES.find(s => s.id === currentCategory);
+      document.getElementById('section-heading').textContent = sec ? sec.nombre : 'Nuestra Carta';
+      renderCatalog();
+    }
+
+    function renderCatalog() {
+      const grid = document.getElementById('catalog-grid');
+      const query = document.getElementById('search-input').value.toLowerCase().trim();
+      const clearBtn = document.getElementById('clear-search');
+
+      let filtered;
+      if (query) {
+        clearBtn.classList.remove('hidden');
+        document.getElementById('section-heading').textContent = `Resultados para "${query}"`;
+        filtered = CATALOGO.filter(p =>
+          p.nombre.toLowerCase().includes(query) || p.descripcion.toLowerCase().includes(query)
+        );
+      } else {
+        clearBtn.classList.add('hidden');
+        filtered = CATALOGO.filter(p => p.categoria === currentCategory);
+      }
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 text-[#57534E]">No encontramos productos con "${query}".</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => `
+        <article class="product-card bg-white rounded-2xl sm:rounded-3xl border border-stone-200/80 overflow-hidden shadow-xs hover:shadow-[0_12px_35px_-10px_rgba(28,25,23,0.12)] transition flex flex-col">
+          <div onclick="openModal('${p.id}')" class="relative aspect-[4/3] w-full overflow-hidden bg-white cursor-pointer flex items-center justify-center">
+            <img src="${p.foto}" aria-hidden="true" loading="lazy" class="absolute inset-0 w-full h-full object-cover scale-125 blur-xl opacity-45 pointer-events-none" />
+            <img 
+              src="${p.foto}" 
+              alt="${p.nombre}" 
+              loading="lazy"
+              onerror="this.src='https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=600&q=70'"
+              class="product-img-fg relative z-10 w-full h-full object-contain p-2 transition-transform duration-500"
+            />
+            ${p.badge ? `<span class="absolute top-2.5 left-2.5 z-20 bg-white/95 backdrop-blur text-[#E30613] text-[10px] font-extrabold px-2.5 py-0.5 rounded-full shadow-xs">${p.badge}</span>` : ''}
+            <span class="absolute bottom-2 right-2 z-20 bg-black/55 backdrop-blur text-white text-[10px] font-semibold px-2 py-0.5 rounded-full opacity-90 sm:opacity-0">Ver +</span>
+          </div>
+
+          <div class="p-3.5 sm:p-4 flex-1 flex flex-col justify-between gap-3">
+            <h3 onclick="openModal('${p.id}')" class="font-bold text-[#1C1917] text-sm sm:text-[15px] leading-snug line-clamp-2 cursor-pointer hover:text-[#E30613] transition">
+              ${p.nombre}
+            </h3>
+            <div class="flex items-center justify-between gap-2 pt-2 border-t border-stone-100">
+              <span class="text-base sm:text-lg font-extrabold text-[#1C1917]">${formatEUR(p.precio)}</span>
+              <button onclick="addToCart('${p.id}')" class="bg-[#FFF1F2] hover:bg-[#E30613] text-[#E30613] hover:text-white font-extrabold text-xs px-3 sm:px-3.5 py-2 rounded-xl transition cursor-pointer shrink-0">
+                + Añadir
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // ==================== MODAL DE PRODUCTO ====================
+    function openModal(id) {
+      const prod = CATALOGO.find(p => p.id === id);
+      if (!prod) return;
+      modalProductId = id;
+      modalQty = 1;
+
+      document.getElementById('modal-img-bg').src = prod.foto;
+      document.getElementById('modal-img-fg').src = prod.foto;
+      document.getElementById('modal-img-fg').alt = prod.nombre;
+      document.getElementById('modal-title').textContent = prod.nombre;
+      document.getElementById('modal-price').textContent = formatEUR(prod.precio);
+      document.getElementById('modal-desc').textContent = prod.descripcion || 'Elaborado diariamente en nuestro obrador de Madrid con ingredientes frescos de primera calidad.';
+      document.getElementById('modal-qty').textContent = modalQty;
+
+      const badgeEl = document.getElementById('modal-badge');
+      if (prod.badge) {
+        badgeEl.textContent = prod.badge;
+        badgeEl.classList.remove('hidden');
+      } else {
+        badgeEl.classList.add('hidden');
+      }
+
+      const modal = document.getElementById('product-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('product-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function changeModalQty(delta) {
+      modalQty = Math.max(1, modalQty + delta);
+      document.getElementById('modal-qty').textContent = modalQty;
+    }
+
+    function addModalToCart() {
+      if (!modalProductId) return;
+      addToCart(modalProductId, modalQty);
+      closeModal();
+    }
+
+    // ==================== MENÚ HAMBURGUESA ====================
+    function toggleMobileMenu(open) {
+      const overlay = document.getElementById('mobile-overlay');
+      const menu = document.getElementById('mobile-menu');
+      if (open) {
+        overlay.classList.remove('hidden');
+        setTimeout(() => menu.classList.remove('-translate-x-full'), 10);
+      } else {
+        menu.classList.add('-translate-x-full');
+        setTimeout(() => overlay.classList.add('hidden'), 300);
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeModal();
+        toggleMobileMenu(false);
+        toggleCart(false);
+      }
+    });
+
+    // ==================== EMBUDO DE CATERING ====================
+    function selectOccasion(occ) {
+      currentOccasion = occ;
+      document.querySelectorAll('.occ-btn').forEach(btn => {
+        if (btn.dataset.occ === occ) {
+          btn.classList.add('border-[#E30613]');
+          btn.classList.remove('border-stone-200');
+        } else {
+          btn.classList.remove('border-[#E30613]');
+          btn.classList.add('border-stone-200');
+        }
+      });
+      updateFunnel();
+    }
+
+    function updateFunnel() {
+      const guests = parseInt(document.getElementById('guests-range').value, 10);
+      const wantDulce = document.getElementById('opt-dulce').checked;
+      const wantGluten = document.getElementById('opt-gluten').checked;
+      const wantVeggie = document.getElementById('opt-veggie').checked;
+
+      document.getElementById('guests-count').textContent = guests;
+
+      const items = [];
+      let title = "";
+
+      if (currentOccasion === 'reunion') {
+        title = `Catering Reunión (${guests} pers.)`;
+        items.push({ id: 'pack-30', qty: Math.max(1, Math.round(guests / 15)) });
+        items.push({ id: 'tortilla', qty: Math.max(1, Math.ceil(guests / 12)) });
+        if (guests >= 15) items.push({ id: 'mini-wraps', qty: Math.ceil(guests / 25) });
+      } else if (currentOccasion === 'celebracion') {
+        title = `Catering Celebración (${guests} pers.)`;
+        items.push({ id: 'pack-celebracion', qty: Math.max(1, Math.ceil(guests / 20)) });
+        if (guests > 15) items.push({ id: 'pack-30', qty: Math.ceil((guests - 10) / 25) });
+      } else if (currentOccasion === 'desayuno') {
+        title = `Coffee Break (${guests} pers.)`;
+        items.push({ id: 'croissants', qty: Math.max(1, Math.ceil(guests / 10)) });
+        items.push({ id: 'berlinas', qty: Math.max(1, Math.ceil(guests / 12)) });
+        items.push({ id: 'yogures', qty: Math.max(1, Math.ceil(guests / 10)) });
+      } else if (currentOccasion === 'individual') {
+        title = `Menús Individuales (${guests} pers.)`;
+        items.push({ id: 'bandeja-individual', qty: guests });
+      }
+
+      if (wantDulce && currentOccasion !== 'desayuno') items.push({ id: 'palmeritas', qty: Math.max(1, Math.ceil(guests / 15)) });
+      if (wantGluten) items.push({ id: 'sw-singluten', qty: Math.max(2, Math.ceil(guests / 10)) });
+      if (wantVeggie && currentOccasion !== 'individual') items.push({ id: 'brochetas', qty: 1 });
+
+      funnelRecommendation = items.filter(item => CATALOGO.some(p => p.id === item.id));
+
+      let total = 0;
+      const listHtml = funnelRecommendation.map(item => {
+        const prod = CATALOGO.find(p => p.id === item.id);
+        const subtotal = prod.precio * item.qty;
+        total += subtotal;
+        return `<li class="flex justify-between gap-2">
+          <span>• <strong>${item.qty}×</strong> ${prod.nombre}</span>
+          <span class="font-semibold text-[#1C1917] shrink-0">${formatEUR(subtotal)}</span>
+        </li>`;
+      }).join('');
+
+      document.getElementById('funnel-title').textContent = title;
+      document.getElementById('funnel-items-list').innerHTML = listHtml;
+      document.getElementById('funnel-total').textContent = formatEUR(total);
+      document.getElementById('funnel-per-person').textContent = `~${formatEUR(total / guests)} / pers.`;
+    }
+
+    function addFunnelToCart() {
+      funnelRecommendation.forEach(item => addToCart(item.id, item.qty, true));
+      showToast("¡Propuesta añadida a tu pedido!");
+      toggleCart(true);
+    }
+
+    function sendFunnelEmail() {
+      const title = document.getElementById('funnel-title').textContent;
+      const total = document.getElementById('funnel-total').textContent;
+      let msg = `Hola Sándwiches Olmedo,\n\nPropuesta configurada en la web:\n\n${title}\n`;
+      funnelRecommendation.forEach(item => {
+        const prod = CATALOGO.find(p => p.id === item.id);
+        if (prod) msg += `- ${item.qty}x ${prod.nombre} (${formatEUR(prod.precio * item.qty)})\n`;
+      });
+      msg += `\nTotal estimado: ${total} (IVA incl.)\n\n¿Me confirmáis disponibilidad? ¡Gracias!`;
+      openEmailClient(`Solicitud Catering: ${title}`, msg);
+    }
+
+    // ==================== CARRITO ====================
+    function addToCart(id, qty = 1, silent = false) {
+      const prod = CATALOGO.find(p => p.id === id);
+      if (!prod) return;
+      const existing = cart.find(c => c.id === id);
+      if (existing) existing.qty += qty;
+      else cart.push({ id, qty });
+      saveCart();
+      renderCart();
+      if (!silent) showToast(`Añadido: ${prod.nombre}`);
+    }
+
+    function updateQty(id, delta) {
+      const item = cart.find(c => c.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) cart = cart.filter(c => c.id !== id);
+      saveCart();
+      renderCart();
+    }
+
+    function renderCart() {
+      const badge = document.getElementById('cart-badge');
+      const itemsContainer = document.getElementById('cart-items');
+      const totalEl = document.getElementById('cart-total');
+      const upsellEl = document.getElementById('cart-upsell');
+
+      badge.textContent = cart.reduce((acc, i) => acc + i.qty, 0);
+
+      if (cart.length === 0) {
+        itemsContainer.innerHTML = `<div class="text-center py-12 space-y-2"><div class="text-4xl">🥪</div><p class="font-bold text-[#1C1917]">Tu pedido está vacío</p><p class="text-xs text-[#57534E]">Explora la carta o usa el calculador.</p></div>`;
+        totalEl.textContent = '0,00 €';
+        updateShippingBar(0);
+        upsellEl.classList.remove('hidden');
+        return;
+      }
+
+      let total = 0;
+      itemsContainer.innerHTML = cart.map(item => {
+        const prod = CATALOGO.find(p => p.id === item.id);
+        if (!prod) return '';
+        const sub = prod.precio * item.qty;
+        total += sub;
+        return `
+          <div class="flex items-center gap-3 bg-white p-2.5 rounded-2xl border border-stone-200/80">
+            <div class="w-14 h-14 rounded-xl overflow-hidden bg-stone-50 shrink-0 flex items-center justify-center p-1">
+              <img src="${prod.foto}" alt="${prod.nombre}" class="w-full h-full object-contain" />
+            </div>
+            <div class="flex-1 min-w-0">
+              <p class="text-xs font-bold text-[#1C1917] truncate">${prod.nombre}</p>
+              <p class="text-[11px] text-[#57534E]">${formatEUR(prod.precio)} / ud</p>
+              <div class="flex items-center justify-between mt-1.5">
+                <div class="inline-flex items-center border border-stone-200 rounded-lg overflow-hidden">
+                  <button onclick="updateQty('${prod.id}', -1)" class="px-2 py-0.5 text-xs font-bold hover:bg-stone-100 cursor-pointer">−</button>
+                  <span class="px-2 text-xs font-extrabold">${item.qty}</span>
+                  <button onclick="updateQty('${prod.id}', 1)" class="px-2 py-0.5 text-xs font-bold hover:bg-stone-100 cursor-pointer">+</button>
+                </div>
+                <span class="text-xs font-extrabold text-[#1C1917]">${formatEUR(sub)}</span>
+              </div>
+            </div>
+          </div>`;
+      }).join('');
+
+      totalEl.textContent = formatEUR(total);
+      updateShippingBar(total);
+
+      const hasPalmeritas = cart.some(c => c.id === 'palmeritas') || !CATALOGO.some(p => p.id === 'palmeritas');
+      upsellEl.classList.toggle('hidden', hasPalmeritas);
+    }
+
+    function updateShippingBar(total) {
+      const target = 60;
+      const pct = Math.min(100, Math.round((total / target) * 100));
+      document.getElementById('shipping-bar').style.width = pct + '%';
+      document.getElementById('shipping-pct').textContent = pct + '%';
+      document.getElementById('shipping-msg').textContent = total >= target
+        ? "¡Genial! Pedido listo con prioridad catering 🎉"
+        : `Te faltan ${formatEUR(target - total)} para prioridad catering`;
+    }
+
+    function toggleCart(open) {
+      const overlay = document.getElementById('cart-overlay');
+      const drawer = document.getElementById('cart-drawer');
+      if (open) {
+        overlay.classList.remove('hidden');
+        setTimeout(() => drawer.classList.remove('translate-x-full'), 10);
+      } else {
+        drawer.classList.add('translate-x-full');
+        setTimeout(() => overlay.classList.add('hidden'), 300);
+      }
+    }
+
+    function checkoutEmail() {
+      if (cart.length === 0) {
+        showToast("Añade primero algún producto");
+        return;
+      }
+      let total = 0;
+      let msg = "Hola Sándwiches Olmedo,\n\nQuiero hacer el siguiente pedido desde la web:\n\n";
+      cart.forEach(item => {
+        const prod = CATALOGO.find(p => p.id === item.id);
+        if (!prod) return;
+        const sub = prod.precio * item.qty;
+        total += sub;
+        msg += `- ${item.qty}x ${prod.nombre} — ${formatEUR(sub)}\n`;
+      });
+      msg += `\nTOTAL ESTIMADO: ${formatEUR(total)} (IVA incl.)\n\nPor favor, confirmadme disponibilidad y entrega. ¡Gracias!`;
+      openEmailClient("Nuevo Pedido Web - Sándwiches Olmedo", msg);
+    }
+
+    function submitLeadForm(e) {
+      e.preventDefault();
+      const name = document.getElementById('lead-name').value;
+      const phone = document.getElementById('lead-phone').value;
+      const date = document.getElementById('lead-date').value || 'Por definir';
+      const guests = document.getElementById('lead-guests').value || 'Por definir';
+      const notes = document.getElementById('lead-notes').value || 'Sin notas adicionales';
+
+      const msg = `Hola Sándwiches Olmedo,\n\nSolicito presupuesto de catering:\n\n- Nombre/Empresa: ${name}\n- Teléfono: ${phone}\n- Fecha: ${date}\n- Personas: ${guests}\n- Detalles: ${notes}`;
+      document.getElementById('lead-success').classList.remove('hidden');
+      openEmailClient(`Presupuesto Catering - ${name}`, msg);
+    }
+
+    function showToast(text) {
+      const toast = document.getElementById('toast');
+      toast.textContent = text;
+      toast.classList.remove('opacity-0');
+      setTimeout(() => toast.classList.add('opacity-0'), 2000);
+    }
+
+    // ==================== INICIALIZACIÓN ====================
+    buildNavigation();
+    renderCatalog();
+    updateFunnel();
+    renderCart();
+
+    const initialHash = window.location.hash.replace('#', '');
+    showPage(PAGE_IDS.includes(initialHash) ? initialHash : 'inicio');
+  </script>
+</body>
+</html>
